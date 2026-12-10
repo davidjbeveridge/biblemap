@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "retrieved": "2026-12-10",
+  "sources": [
+    {
+      "id": "openlxx",
+      "name": "Open LXX · Swete",
+      "url": "https://openlxx.org/data/",
+      "license": "CC0 1.0",
+      "revision": "SQLite snapshot 2026-12-04",
+      "note": "Greek Source Bible transcription of Swete. Daniel is Old Greek. Literal English and sense labels are draft analyses, often generated. An English segment may cover multiple Greek tokens."
+    },
+    {
+      "id": "macula",
+      "name": "MACULA Greek Linguistic Datasets · SBLGNT",
+      "url": "https://github.com/Clear-Bible/macula-greek/",
+      "license": "CC BY 4.0 and public domain",
+      "revision": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+      "note": "SBLGNT edited by Michael W. Holmes. MACULA annotations © Biblica, Inc. Berean interlinear gloss is public domain. Alternative English gloss © Andi Wu, Cherith Analytics (CC BY 4.0). No MARBLE data included."
+    },
+    {
+      "id": "step",
+      "name": "STEPBible · TBESG",
+      "url": "https://stepbible.github.io/STEPBible-Data/",
+      "license": "CC BY 4.0",
+      "revision": "5de0a47f35f0fc13dfe1430d104e5db8a4285f9c",
+      "note": "Brief Greek lexicon by Tyndale House, Cambridge and STEPBible.org. HTML removed. All entries sharing an original Strong’s number remain possible matches."
+    },
+    {
+      "id": "openbible",
+      "name": "OpenBible.info · Cross References",
+      "url": "https://www.openbible.info/labs/cross-references/",
+      "license": "CC BY 4.0",
+      "revision": "2026-12-07",
+      "note": "Generic cross-references based mainly on the Treasury of Scripture Knowledge. Signed votes are reader feedback. Range links open the first passage. No ESV text included."
+    }
+  ],
+  "openlxxRepositoryObserved": "3cdcb910b1574976428fc24c1914f42267411c47",
+  "openlxxRevisionNote": "The published database is independently dated and pinned by its content hash.",
+  "sblgntEditionRevision": "736fdc76158950c3d04b949b7e013ca14305145a",
+  "files": {
+    "openlxx.sqlite.gz": {
+      "source": "openlxx",
+      "sha256": "80d129d3aff942696395a51acba1336c41441964ba153c4762390c87c5a1d5d1",
+      "bytes": 41636127,
+      "url": "https://openlxx.org/data/gsb.sqlite.gz"
+    },
+    "openlxx.sqlite": {
+      "source": "openlxx",
+      "sha256": "b4e9c415bd573510e39f5a993e8ce3bded7de9c60c2605a0e0604acb7e97897e",
+      "bytes": 146006016,
+      "gunzip": "openlxx.sqlite.gz"
+    },
+    "macula.tsv": {
+      "source": "macula",
+      "sha256": "7f71504fdee8659bdd9f85342e4103d645864c2851b8205915bb298f0c004cc5",
+      "bytes": 20843282,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/tsv/macula-greek-SBLGNT.tsv"
+    },
+    "lexicon.tsv": {
+      "source": "step",
+      "sha256": "734a5b64a1152f67604bf09d32f15c0ba537151961752fcf168087b41b4d93ea",
+      "bytes": 4736983,
+      "url": "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Lexicons/TBESG%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Greek%20-%20STEPBible.org%20CC%20BY.txt"
+    },
+    "crossrefs.zip": {
+      "source": "openbible",
+      "sha256": "ec8144fd34f09d0f4790f1ea13f38a61d3e9d2ac98852343a9f2647c9781d85f",
+      "bytes": 1984227,
+      "url": "https://a.openbible.info/data/cross-references.zip"
+    }
+  }
+}

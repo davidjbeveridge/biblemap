@@ -1,0 +1,13 @@
+{
+  "name": "biblemap", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "data": "python3 scripts/build_data.py",
+    "test": "python3 -m unittest discover -s tests -v && node --test tests/*.test.mjs",
+    "test:ui": "node tests/browser.mjs"
+  },
+  "dependencies": {"cytoscape": "^3.33.0", "bible-passage-reference-parser": "^3.1.0"},
+  "devDependencies": {"@types/cytoscape": "^3.21.0", "typescript": "^5.9.0", "vite": "^7.2.0", "@playwright/test": "^1.56.0"}
+}
