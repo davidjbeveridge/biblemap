@@ -20,6 +20,11 @@ universe = json.loads((dist / 'data/universe.json').read_text())
 assert universe['dataset'] == manifest['dataset']
 assert universe['stats']['nodes'] == manifest['stats']['passages'] + manifest['stats']['lemmas']
 assert universe['stats']['crossReferences'] == manifest['stats']['crossReferences']
+assert len(universe.get('literaryReferences',[])) == manifest['stats'].get('literaryReferences',0)
+assert universe['stats']['edges'] == sum(universe['stats'].get(k,0) for k in ('crossReferences','lexical','literaryReferences'))
+for edge in universe.get('literaryReferences',[]):
+    assert 0 <= edge['source'] < universe['stats']['passages'] and 0 <= edge['target'] < universe['stats']['passages']
+    assert edge['kind'] in ('quotation','allusion','echo')
 for key, count, width in [('positionsFile', universe['stats']['nodes'], 12), ('crossReferencesFile', universe['stats']['crossReferences'], 8), ('lexicalFile', universe['stats']['lexical'], 8)]:
     assert (dist / 'data' / universe[key]).stat().st_size == count * width
 assets = [p for p in (dist / 'assets').glob('*') if p.suffix in ('.js', '.css')]

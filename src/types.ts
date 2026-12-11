@@ -8,28 +8,33 @@ export interface Book {
 export interface Source {id: string; name: string; url: string; license: string; revision: string; note: string}
 export interface Manifest {
   version: 1; dataset: string; books: Book[]; sources: Source[];
-  stats: {passages: number; tokens: number; lemmas: number; crossReferences: number};
+  stats: {passages: number; tokens: number; lemmas: number; crossReferences: number; literaryReferences?: number};
   missingBooks: string[]; coverage: string[];
 }
 /** surface, lemma, morphology, contextual gloss, alternative gloss, Strong, source sense, following punctuation */
 export type Token = [string,string,string,string,string,string,string,string];
 export interface Passage {
   id: string; book: string; chapter: number; verse: string; label: string;
-  greek: string; english: string; englishRef: string | null; sweteRef?: string | null; tokens: Token[];
+  greek: string; english: string; englishSource?:'bsb'; englishTranslationRefs?:string[]; englishTranslationNote?:string; englishRef: string | null; sweteRef?: string | null; tokens: Token[];
   source: 'openlxx' | 'macula';
 }
-export interface Chapter {passages: Passage[]}
+export interface Chapter {passages: Passage[]; englishTranslation?:{source:'bsb';verses:{verse:string;text:string}[]}}
 export interface CrossReference {target:string; sourceRef:string; targetRef:string; votes:number; direction:'outgoing'|'incoming'}
+export type LiteraryKind = 'quotation'|'allusion'|'echo';
+export interface LiteraryReference {
+  id:string; kind:LiteraryKind; target:string; sourceRef:string; targetRef:string;
+  direction:'outgoing'|'incoming'; attribution:string; citation:string; url:string; note?:string;
+}
 export interface LexicalEntry {id:string; lemma:string; gloss:string; definition:string}
-export interface Filters {testament:'all'|'OT'|'NT'; relations:'all'|'cross_reference'|'lexical'; limit:number; extras:boolean}
+export interface Filters {testament:'all'|'OT'|'NT'; relations:'all'|'cross_reference'|'lexical'|'literary'|LiteraryKind; limit:number; extras:boolean}
 export interface Lens {
   version:1; dataset:string; name:string; question:string; assumptions:string;
   filters:Filters; seed:string; expanded:string[];
 }
 export interface MapNode {id:string; label:string; kind:'passage'|'lemma'|'book'; testament?:Testament; source?:string; center?:boolean; count?:number}
-export interface MapEdge {id:string; source:string; target:string; kind:'cross_reference'|'lexical'; label:string; evidence:string; votes?:number}
+export interface MapEdge {id:string; source:string; target:string; kind:'cross_reference'|'lexical'|LiteraryKind; label:string; evidence:string; evidenceUrl?:string; votes?:number}
 export interface GraphResult {nodes:MapNode[]; edges:MapEdge[]; total:number; hidden:number; explanation:string}
-export interface DirectConnection {node:MapNode; edge:MapEdge; reference?:CrossReference}
+export interface DirectConnection {node:MapNode; edge:MapEdge; reference?:CrossReference; literary?:LiteraryReference}
 export interface ConnectionPage {
   id:string; items:DirectConnection[];
   /** Number of direct relationships after scope/relationship filters, irrespective of the visual graph limit. */
@@ -53,6 +58,7 @@ export type Result = Manifest | Passage | Passage[] | Chapter | ConnectionPage |
 
 // Build contract: data/manifest.json; data/chapters/{book.replace(':','-')}/{chapter}.json;
 // data/references/{bucket(passageId)}.json = Record<string,CrossReference[]>;
+// data/literary-references/{bucket(passageId)}.json = Record<string,LiteraryReference[]>; optional in older builds.
 // data/lemmas/{bucket(normalizeGreek(lemma))}.json = Record<string,[passageId,zeroBasedTokenIndex][]>;
 // data/senses/{bucket(exactLemma)}.json = Record<exactLemma,Record<OpenLXXSense,[passageId,zeroBasedTokenIndex][]>>.
 

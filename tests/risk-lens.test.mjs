@@ -25,7 +25,7 @@ test('JSON lenses round-trip without retaining mutable references', () => {
 test('reject incompatible datasets, extra keys, incorrect types and unsafe or excessive input', () => {
   const mutations = [
     o => o.version = '1', o => o.dataset = 'other-edition', o => o.name = '   ',
-    o => o.filters.extras = 'false', o => o.filters = [], o => o.filters.relations = 'quotation',
+    o => o.filters.extras = 'false', o => o.filters = [], o => o.filters.relations = 'unsupported_relationship',
     o => o.filters.testament = '__proto__', o => o.filters.limit = -1, o => o.filters.limit = 81,
     o => o.filters.limit = 2.5, o => o.filters.limit = NaN, o => o.filters.limit = Infinity,
     o => o.filters.handler = 'unexpected', o => o.expanded = Array(MAX_EXPANDED + 1).fill('sbl:REV.1.7'),

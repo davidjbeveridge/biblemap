@@ -1,7 +1,7 @@
 import { bcv_parser } from 'bible-passage-reference-parser/esm/bcv_parser.js';
 import * as en from 'bible-passage-reference-parser/esm/lang/en.js';
 import { JsonCache } from './query-cache.js';
-import type {Book, Chapter, ConnectionPage, CrossReference, DirectConnection, Filters, GraphResult, LexicalEntry, Manifest, MapEdge, MapNode, Passage, Query, Result, WordResult} from './types';
+import type {Book, Chapter, ConnectionPage, CrossReference, DirectConnection, Filters, GraphResult, LexicalEntry, LiteraryReference, Manifest, MapEdge, MapNode, Passage, Query, Result, WordResult} from './types';
 
 export const PAGE_SIZE = 12;
 export const normalizeGreek = (s:string) => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('ς','σ');
@@ -25,6 +25,14 @@ const edgeId = (...parts:string[]) => JSON.stringify(parts);
 const spellingNote = 'A lexical edge matches lemma spelling after removing accents and normalizing sigma. It does not establish shared meaning or literary dependence.';
 const refNote = 'OpenBible cross-references retain citation direction. Votes measure popularity. Ranges open at their mapped start.';
 const nativeParts = (id:string) => /^((?:sbl|lxx):[\w-]{1,48})\.(\d{1,3})\.(.{1,64})$/u.exec(id);
+const includesLexical = (r:Filters['relations']) => r==='all' || r==='lexical';
+const includesGeneric = (r:Filters['relations']) => r==='all' || r==='cross_reference';
+const includesLiterary = (r:Filters['relations']) => r!=='cross_reference' && r!=='lexical';
+const literaryNote = 'Each literary connection is classified by its cited source. Direction runs from the New Testament use to the cited Old Testament text.';
+function evidenceUrl(value:string) {
+  try {const u=new URL(value); return /^(https?:)$/.test(u.protocol) && !u.username && !u.password ? u.href : undefined;}
+  catch {return undefined;}
+}
 const defaults = new AbortController().signal;
 
 export function createQueryEngine(o:Options={}) {
@@ -114,7 +122,7 @@ export function createQueryEngine(o:Options={}) {
 
   async function neighbors(id:string,f:Filters,m:Manifest,s:AbortSignal):Promise<Neighbors> {
     if (id.startsWith('lemma:')) {
-      if (f.relations === 'cross_reference') return function*(){};
+      if (!includesLexical(f.relations)) return function*(){};
       const postings = await lookup<Posting[]>('lemmas',unwrap(id),s) ?? [];
       return function*() {
         let last = '';
@@ -126,18 +134,28 @@ export function createQueryEngine(o:Options={}) {
         }
       };
     }
-    const [p,refs] = await Promise.all([
+    const [p,refs,literary] = await Promise.all([
       requirePassage(id,m,s),
-      f.relations === 'lexical' ? [] : lookup<CrossReference[]>('references',id,s)
+      includesGeneric(f.relations) ? lookup<CrossReference[]>('references',id,s) : [],
+      includesLiterary(f.relations) && m.stats.literaryReferences ? lookup<LiteraryReference[]>('literary-references',id,s) : []
     ]);
     const lexical = new Map<string,Candidate>();
-    if (f.relations !== 'cross_reference') for (const t of p.tokens) {
+    if (includesLexical(f.relations)) for (const t of p.tokens) {
       if (!t[1]) continue;
       const node = lemmaNode(t[1]);
       if (!lexical.has(node.id)) lexical.set(node.id,{node,edge:lexicalEdge(id,node.id,p.source)});
     }
     const sorted = [...(refs ?? [])].sort((a,b)=>b.votes-a.votes);
     return function*() {
+      for (const r of literary ?? []) {
+        if ((f.relations!=='all' && f.relations!=='literary' && f.relations!==r.kind) || !scope(books(m).get(idBook(r.target)),f)) continue;
+        const [from,to] = r.direction==='outgoing' ? [id,r.target] : [r.target,id];
+        const label = r.kind[0].toUpperCase()+r.kind.slice(1);
+        const edge:MapEdge = {id:r.id,source:from,target:to,kind:r.kind,label,
+          evidence:`${r.attribution} identifies ${r.sourceRef} → ${r.targetRef} as ${r.kind==='quotation'?'a':'an'} ${r.kind}. ${r.citation}${r.note?' '+r.note:''}`,
+          evidenceUrl:evidenceUrl(r.url)};
+        yield {node:passageNode(r.target,m),edge,literary:r};
+      }
       const words = lexical.values();
       let seen = 0;
       for (const r of sorted) {
@@ -235,7 +253,8 @@ export function createQueryEngine(o:Options={}) {
     const notes = [
       `${all.size} distinct nodes in the selected neighborhoods after scope and relation filters, including the starting node.`,
       outside ? 'The starting passage remains visible outside the selected scope. Testament and book filters apply to neighboring passages.' : '',
-      f.relations!=='lexical' ? refNote : '', f.relations!=='cross_reference' ? spellingNote : '',
+      includesLiterary(f.relations) && m.stats.literaryReferences ? literaryNote : '',
+      includesGeneric(f.relations) ? refNote : '', includesLexical(f.relations) ? spellingNote : '',
       edgeOverflow ? `Visible links capped at ${maxEdges}.` : '',
       'An empty neighborhood means no matching indexed evidence was found.'
     ];
@@ -275,7 +294,7 @@ export function createQueryEngine(o:Options={}) {
     const root = {...lemmaNode(lemma),center:true,count:matches.length};
     const nodes:MapNode[] = [root];
     const edges:MapEdge[] = [];
-    const linked = q.filters.relations !== 'cross_reference';
+    const linked = includesLexical(q.filters.relations);
     const distinct = new Set(matches.map(([id])=>id)).size;
     for (const id of (linked ? pageIds.slice(0,cap(q.filters)-1) : [])) {
       const p = passages.get(id)!;
@@ -299,7 +318,7 @@ export function createQueryEngine(o:Options={}) {
     const visible = selected.slice(0,cap(f));
     const nodes:MapNode[] = visible.map(b=>({id:b.id,label:b.name,kind:'book',testament:b.testament,source:b.source,count:b.passages}));
     const shown = new Set(nodes.map(n=>n.id));
-    const pairs = f.relations==='lexical' ? [] : await cache.read<{source:string;target:string;count:number}[]>('overview.json',s);
+    const pairs = !includesGeneric(f.relations) ? [] : await cache.read<{source:string;target:string;count:number}[]>('overview.json',s);
     const links = pairs.filter(e=>shown.has(e.source)&&shown.has(e.target)).sort((a,b)=>b.count-a.count);
     const edges:MapEdge[] = links.slice(0,3*cap(f)).map(e=>({
       id:edgeId('books',e.source,e.target),source:e.source,target:e.target,kind:'cross_reference',label:`${e.count} cross-references`,
@@ -307,7 +326,7 @@ export function createQueryEngine(o:Options={}) {
     }));
     return {nodes,edges,total:selected.length,hidden:selected.length-nodes.length,
       explanation:`${selected.length} source books match the scope. Books follow edition order. ` +
-      (f.relations==='lexical' ? 'Lexical links are available inside passage neighborhoods.' : `Showing ${edges.length} of ${links.length} directed book pairs among the visible books, ranked by indexed OpenBible reference count.`)};
+      (f.relations==='lexical' ? 'The book overview aggregates OpenBible references only. Lexical links are available in the passage and corpus maps.' : !includesGeneric(f.relations) ? 'The book overview aggregates OpenBible references only. Use the corpus map or passage neighborhoods to inspect literary classifications.' : `This book overview counts OpenBible references only. Showing ${edges.length} of ${links.length} directed book pairs among the visible books, ranked by reference count.`)};
   }
   async function search(q:string,m:Manifest,s:AbortSignal) {
     const text=q.trim();

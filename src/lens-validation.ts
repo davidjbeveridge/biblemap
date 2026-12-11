@@ -46,7 +46,7 @@ export function parseLens(raw: unknown, dataset: string): Lens {
   if (typeof filter.extras !== 'boolean') invalid('extras');
   const filters: Filters = {
     testament: choice(filter.testament, ['all','OT','NT'], 'testament'),
-    relations: choice(filter.relations, ['all','cross_reference','lexical'], 'relations'),
+    relations: choice(filter.relations, ['all','cross_reference','lexical','literary','quotation','allusion','echo'], 'relations'),
     limit: filter.limit, extras: filter.extras
   };
   if (!Array.isArray(row.expanded) || row.expanded.length > MAX_EXPANDED) invalid('expanded');

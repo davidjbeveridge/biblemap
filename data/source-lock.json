@@ -33,6 +33,30 @@
       "license": "CC BY 4.0",
       "revision": "2026-12-07",
       "note": "Generic cross-references based mainly on the Treasury of Scripture Knowledge. Signed votes are reader feedback. Range links open the first passage. No ESV text included."
+    },
+    {
+      "id": "bsb",
+      "name": "Berean Standard Bible · English NT",
+      "url": "https://berean.bible/downloads.htm",
+      "license": "Public domain",
+      "revision": "2026-12-10 pinned publisher text",
+      "note": "Official continuous English translation. Dedicated to the public domain on April 30, 2023. BSB and SBLGNT are independent editions; explicit verse-division exceptions are documented. Token glosses remain separate."
+    },
+    {
+      "id": "ubs-parallels",
+      "name": "UBS Paratext Parallel Passages Database",
+      "url": "https://github.com/ubsicap/ubs-open-license/tree/b5ec693622d2a116eb3b0442e37b7e078275e16d/parallel%20passages",
+      "license": "CC BY-SA 4.0",
+      "revision": "b5ec693622d2a116eb3b0442e37b7e078275e16d",
+      "note": "© 2023 United Bible Societies. Adapted passage-level quotation parallels from one-to-one cross-testament groups. Multiway groups excluded; word masks are not transferred to our editions. No allusion/echo classifications supplied. Literary-reference adaptations remain CC BY-SA 4.0."
+    },
+    {
+      "id": "sil-versification",
+      "name": "SIL Global · scripture versification tables",
+      "url": "https://github.com/sillsdev/machine.py",
+      "license": "MIT",
+      "revision": "5c4477001551027fc59ac46326e562ef2f8c0d82",
+      "note": "English and original (BHS/UBS GNT) verse maps used for explicit coordinate conversion before joining our edition-qualified corpus."
     }
   ],
   "openlxxRepositoryObserved": "3cdcb910b1574976428fc24c1914f42267411c47",
@@ -68,6 +92,30 @@
       "sha256": "ec8144fd34f09d0f4790f1ea13f38a61d3e9d2ac98852343a9f2647c9781d85f",
       "bytes": 1984227,
       "url": "https://a.openbible.info/data/cross-references.zip"
+    },
+    "bsb.txt": {
+      "source": "bsb",
+      "sha256": "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96",
+      "bytes": 4331393,
+      "url": "https://bereanbible.com/bsb.txt"
+    },
+    "ubs-parallel-passages.xml": {
+      "source": "ubs-parallels",
+      "sha256": "d43e7554556c1a1c5e2464e6b5ad8a4ab9118ada11060bf6b200abf3d0d0a394",
+      "bytes": 336250,
+      "url": "https://raw.githubusercontent.com/ubsicap/ubs-open-license/b5ec693622d2a116eb3b0442e37b7e078275e16d/parallel%20passages/ParallelPassages.xml"
+    },
+    "sil-english.vrs.txt": {
+      "source": "sil-versification",
+      "sha256": "003981c7f43c69b73b60d40a3f35f72e7ee017a686a6fb206f19a1b721157541",
+      "bytes": 18787,
+      "url": "https://raw.githubusercontent.com/sillsdev/machine.py/5c4477001551027fc59ac46326e562ef2f8c0d82/machine/scripture/eng.vrs.txt"
+    },
+    "sil-original.vrs.txt": {
+      "source": "sil-versification",
+      "sha256": "1caee506dc4cc2947e45861c7d2ba5b5eeca9063ee263a37f2ca08f240e457ca",
+      "bytes": 11817,
+      "url": "https://raw.githubusercontent.com/sillsdev/machine.py/5c4477001551027fc59ac46326e562ef2f8c0d82/machine/scripture/org.vrs.txt"
     }
   }
 }

@@ -9,9 +9,10 @@ type Node = MapNode | UniverseNode;
 type UBuffers = {meta:Universe;positions:Float32Array;cross:Uint32Array;lex:Uint32Array;ids:Map<string,number>;degree:Uint32Array};
 type P = {x:number;y:number;visible:boolean};
 type Visible = ReturnType<typeof filterUniverse>;
-type Counts = {nodes:number;edges:number;passages:number;lemmas:number;crossReferences:number;lexical:number};
+type Counts = {nodes:number;edges:number;passages:number;lemmas:number;crossReferences:number;literaryReferences:number;lexical:number};
 type Look = {edges?:number;points?:number;labels?:boolean};
-const none:Counts={nodes:0,edges:0,passages:0,lemmas:0,crossReferences:0,lexical:0};
+const none:Counts={nodes:0,edges:0,passages:0,lemmas:0,crossReferences:0,literaryReferences:0,lexical:0};
+const literaryOnly=(f:Filters)=>f.relations!=='all' && f.relations!=='lexical' && f.relations!=='cross_reference';
 const allFilters:Filters={testament:'all',extras:true,relations:'all',limit:9};
 const pos3=new THREE.Vector3();
 const fill=(n:number)=>Uint32Array.from({length:n},(_,i)=>i);
@@ -93,6 +94,7 @@ export function atlasGraph(el:HTMLElement,onNode:(id:string)=>void,onEdge:(id:st
   let active:'universe'|'neighborhood'='neighborhood',nodes:Node[]=[],positions=new Float32Array(0) as Float32Array,indices=new Uint32Array(0) as Uint32Array;
   let lookup=new Map<string,number>(),currentCross=new Uint32Array(0) as Uint32Array,currentLex=new Uint32Array(0) as Uint32Array;
   let local:GraphResult|null=null,localSeed='',selected='',counts={...none},filtered={...allFilters};
+  let shownBooks=new Set<string>();
   let modeReady=false,disposed=false,inView=true,frame=0,dirty=true,gridDirty=true,changedSize=true,width=1,height=1,refDepth=1600;
   let flight:{target:THREE.Vector3;eye:THREE.Vector3;fromTarget:THREE.Vector3;fromEye:THREE.Vector3;t:number}|null=null;
   const look={edges:.40,points:.90,labels:true};
@@ -100,8 +102,9 @@ export function atlasGraph(el:HTMLElement,onNode:(id:string)=>void,onEdge:(id:st
   let bins=new Map<number,number[]>(),sx=new Float32Array(),sy=new Float32Array(),sz=new Float32Array();
   const cell=18,gridStride=65536;
   const bounds=new THREE.Box3();
-  const styles=()=>{pMat.uniforms.scale.value=look.points*(active==='universe'?1:3.0);
-    cMat.uniforms.alpha.value=active==='universe'?look.edges*.023:.70;
+  const styles=()=>{const sparse=active==='universe' && literaryOnly(filtered);
+    pMat.uniforms.scale.value=look.points*(active==='universe'?(sparse?2:1):3.0);
+    cMat.uniforms.alpha.value=active==='universe'?Math.min(1,look.edges*(sparse ? .75 : .023)):.70;
     lMat.uniforms.alpha.value=active==='universe'?look.edges*.018:.66;
     cMat.uniforms.tint.value.set(...(active==='universe'?[.43,.34,.23] as const:[.90,.69,.42] as const));
     lMat.uniforms.tint.value.set(...(active==='universe'?[.25,.27,.40] as const:[.56,.59,.82] as const));
@@ -162,8 +165,8 @@ export function atlasGraph(el:HTMLElement,onNode:(id:string)=>void,onEdge:(id:st
     if(!look.labels||!indices.length)return;
     type Candidate={name:string;p:ReturnType<typeof projectXYZ>;cls:string};
     const candidates:Candidate[]=[];
-    if(active==='universe'&&corpus){
-      const eligible=corpus.meta.books.filter(b=>(filtered.testament==='all'||filtered.testament===b.testament)&&(filtered.extras||!b.extra));
+    if(active==='universe'&&corpus && !(literaryOnly(filtered) && indices.length<=24)){
+      const eligible=corpus.meta.books.filter(b=>shownBooks.has(b.id));
       for(const b of eligible){
         const p=projectXYZ(...b.position);if(!p.visible)continue;candidates.push({name:b.name,p,cls:'book'});
       }
@@ -238,6 +241,7 @@ export function atlasGraph(el:HTMLElement,onNode:(id:string)=>void,onEdge:(id:st
       validateUniverseBuffers(u,positions,cross,lex,expectedDataset);
       const ids=new Map(u.nodes.map((n,i)=>[n.id,i])),degree=new Uint32Array(u.nodes.length);
       for(const i of cross)degree[i]++;for(const i of lex)degree[i]++;
+      for(const r of u.literaryReferences ?? []) {degree[r.source]++;degree[r.target]++;}
       if(disposed)throw new DOMException('Graph closed','AbortError');
       corpus={meta:u,positions,cross,lex,ids,degree};progress?.('Corpus ready.');
     })().finally(()=>{loading=undefined});
@@ -266,7 +270,8 @@ export function atlasGraph(el:HTMLElement,onNode:(id:string)=>void,onEdge:(id:st
     bounds.makeEmpty();for(const i of indices)bounds.expandByPoint(pos3.fromArray(positions,i*3));
     guides.visible=active==='universe';camera.setViewOffset(width,height,0,active==='universe'?-height*.045:0,width,height);camera.updateProjectionMatrix();styles();gridDirty=true;tip.hidden=true;el.dataset.mode=active;
     el.dataset.renderedNodes=String(indices.length);el.dataset.renderedEdges=String((currentCross.length+currentLex.length)/2);
-    el.dataset.crossReferences=String(currentCross.length/2);el.dataset.lexicalEdges=String(currentLex.length/2);
+    const classified=active==='universe' ? counts.literaryReferences : (local?.edges.filter(e=>e.kind!=='lexical' && e.kind!=='cross_reference').length ?? 0);
+    el.dataset.crossReferences=String(currentCross.length/2-classified);el.dataset.literaryReferences=String(classified);el.dataset.lexicalEdges=String(currentLex.length/2);
     modeReady=true;updateSelection();invalidate(true);
   }
   function updateSelection(){
@@ -288,11 +293,13 @@ export function atlasGraph(el:HTMLElement,onNode:(id:string)=>void,onEdge:(id:st
   function setUniverse(f:Filters):Counts{
     if(!corpus)throw new Error('The full graph has not loaded.');
     if(active==='universe'&&modeReady&&filtered.testament===f.testament&&filtered.extras===f.extras&&filtered.relations===f.relations)return {...counts};
-    const entered=active!=='universe'||!modeReady;active='universe';local=null;localSeed='';
+    const entered=active!=='universe'||!modeReady;
+    const reframe=entered||((literaryOnly(f)||literaryOnly(filtered)) && filtered.relations!==f.relations);active='universe';local=null;localSeed='';
     subset=filterUniverse(corpus.meta,corpus.cross,corpus.lex,f);filtered={...f};
     nodes=corpus.meta.nodes;lookup=corpus.ids;positions=corpus.positions;indices=subset.nodeIndices;currentCross=subset.cross;currentLex=subset.lex;
-    counts={nodes:indices.length,edges:(currentCross.length+currentLex.length)/2,passages:subset.passages,lemmas:subset.lemmas,crossReferences:currentCross.length/2,lexical:currentLex.length/2};
-    install();if(entered)fit();return {...counts};
+    shownBooks.clear(); for(const i of indices){const book=corpus.meta.nodes[i].book;if(book)shownBooks.add(book);}
+    counts={nodes:indices.length,edges:(currentCross.length+currentLex.length)/2,passages:subset.passages,lemmas:subset.lemmas,crossReferences:subset.crossReferences,literaryReferences:subset.literaryReferences,lexical:currentLex.length/2};
+    install();if(reframe)fit();return {...counts};
   }
   function render(g:GraphResult,seed:string){
     const same=active==='neighborhood'&&seed===localSeed&&modeReady;

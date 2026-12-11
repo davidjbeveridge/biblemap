@@ -67,7 +67,7 @@ test('real full view admits every generated passage, lemma and indexed relation'
   assert.equal(full.nodeIndices.length,meta.stats.nodes);
   assert.equal(full.passages,manifest.stats.passages);assert.equal(full.lemmas,manifest.stats.lemmas);
   assert.equal(full.cross.length+full.lex.length,meta.stats.edges*2);
-  assert.equal(full.cross,cr);assert.equal(full.lex,l);
+  assert.equal(full.crossReferences,cr.length/2);assert.deepEqual(full.cross.subarray(0,cr.length),cr);assert.equal(full.lex,l);
   const nt=filterUniverse(meta,cr,l,{...defaults,testament:'NT',extras:false});
   assert.equal(nt.passages,manifest.books.filter(b=>b.testament==='NT').reduce((n,b)=>n+b.passages,0));
   for (const arr of [nt.cross,nt.lex]) for(const ix of arr) if(!nt.visible[ix]) assert.fail('Hidden endpoint survived');

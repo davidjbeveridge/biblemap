@@ -40,7 +40,7 @@ class UniverseTest(unittest.TestCase):
         self.assertEqual(s['nodes'],len(ix))
         self.assertEqual(len(nodes),len(ix))
         self.assertEqual((s['passages'],s['lemmas'],s['nodes']), (31910,13146,45056))
-        self.assertEqual(s['edges'],s['lexical']+s['crossReferences'])
+        self.assertEqual(s['edges'],s['lexical']+s['crossReferences']+s.get('literaryReferences',0))
         self.assertEqual(s['crossReferences'],m['stats']['crossReferences'])
         directory = read(DATA/'lemma-directory.json')
         expected = []
@@ -57,6 +57,17 @@ class UniverseTest(unittest.TestCase):
             self.assertEqual(len(blob),count*stride)
             self.assertLess(len(blob),25*1024**2)
             self.assertIn(hashlib.sha256(blob).hexdigest()[:16],u[field])
+
+    def test_every_classified_source_assertion_has_its_own_full_graph_edge(self):
+        actual = self.u['literaryReferences']
+        expected = []
+        for f in (DATA/'literary-references').glob('*.json'):
+            for pid,rows in read(f).items():
+                expected.extend(dict(id=r['id'],source=self.index[pid],target=self.index[r['target']],kind=r['kind'])
+                                for r in rows if r['direction']=='outgoing')
+        self.assertEqual(actual,sorted(expected,key=lambda r:r['id']))
+        self.assertEqual(len(actual),182)
+        self.assertEqual({r['kind'] for r in actual},{'quotation'})
 
     def test_all_cross_reference_source_records_in_direction_and_order(self):
         u,ix = self.u,self.index

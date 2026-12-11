@@ -14,6 +14,8 @@ from itertools import groupby
 from pathlib import Path
 
 from fetch_data import LOCK, RAW, ROOT, sha, verify
+from english_translation import BereanNT
+from literary_sources import build_literary_references
 
 OUT = ROOT / 'public/data'
 MACULA_FIELDS = ('ref', 'text', 'after', 'lemma', 'morph', 'gloss', 'english', 'strong')
@@ -149,6 +151,7 @@ def mapping_keys(osis, chapter, verse):
 
 class Corpus:
     def __init__(self):
+        self.bsb = BereanNT.load(RAW / 'bsb.txt', {code: name for code, (_, name) in NT.items()})
         self.books = []
         self.missing = []
         self.coverage = {}
@@ -191,7 +194,10 @@ class Corpus:
             self.missing.append(name)
             return
         for chapter, ps in chapters.items():
-            write(Path('chapters') / bid.replace(':','-') / f'{chapter}.json', dict(passages=ps))
+            content = dict(passages=ps)
+            if source == 'macula':
+                content['englishTranslation'] = self.bsb.chapter(bid.removeprefix('sbl:'), chapter)
+            write(Path('chapters') / bid.replace(':','-') / f'{chapter}.json', content)
         self.books.append(dict(id=bid,name=name,testament='OT' if source=='openlxx' else 'NT',source=source,
                                chapters=sorted(chapters),passages=stats['passages'],tokens=stats['tokens'],extra=extra,
                                osis=sorted(osis),aliases=sorted(set(aliases))))
@@ -250,7 +256,8 @@ class Corpus:
                         assert r['ref'] == ref+'!'+str(i)
                         tokens.append([r['text'],r['lemma'],r['morph'],r['gloss'],r['english'],strong_id(r['strong']),'',r['after']])
                     ps.append(dict(id=pid,book=bid,chapter=int(ch),verse=verse,label=f'{name} {coordinates}',source='macula',
-                                   greek=' '.join(t[0]+t[7].rstrip() for t in tokens),english='',englishRef=ext,tokens=tokens))
+                                   greek=' '.join(t[0]+t[7].rstrip() for t in tokens),englishSource='bsb',
+                                   **self.bsb.companion(code,int(ch),verse),englishRef=ext,tokens=tokens))
                 self.add_book(bid,name,'macula',False,[code,name,osis],[osis],ps)
 
     def crosses(self):
@@ -302,19 +309,24 @@ def main():
     shards('senses',corpus.senses)
     write('lemma-directory.json',[[k,corpus.displays[k],len(v)] for k,v in sorted(corpus.lemmas.items())])
     counts, skipped = corpus.crosses()
+    literary, literary_coverage = build_literary_references(RAW, corpus.resolve)
+    shards('literary-references', literary)
+    english_coverage = corpus.bsb.report(pid for ids in corpus.resolve.values() for pid in ids)
     unmatched = {k:v for k,v in sorted(corpus.strong_counts.items()) if k not in entries}
-    report = dict(books=corpus.coverage,missingBooks=corpus.missing,crossReferences=counts,
+    report = dict(englishTranslation=english_coverage,literaryReferences=literary_coverage,books=corpus.coverage,missingBooks=corpus.missing,crossReferences=counts,
                   unresolvedReferenceCounts=skipped,lexicon=dict(entries=sum(map(len,entries.values())),
                   keys=len(entries),ambiguousKeys=sum(len(v)>1 for v in entries.values()),unmatchedTokenCounts=unmatched,
                   revisedAnalysisLemmas=corpus.revised_lemmas))
     write('coverage.json',report)
     stats = dict(passages=sum(b['passages'] for b in corpus.books),tokens=sum(b['tokens'] for b in corpus.books),
-                 lemmas=len(corpus.lemmas),crossReferences=counts['mappedRows'])
+                 lemmas=len(corpus.lemmas),crossReferences=counts['mappedRows'],literaryReferences=literary_coverage['mappedRows'])
     notes = [
         'The Greek Old Testament uses Open LXX’s transcription of Swete. Daniel is Old Greek with additions. Ezra and Nehemiah share one source book.',
         'The 476,092 tokens in the core OT books have a source lemma and morphology. Wisdom’s annotations are partial. Open LXX’s draft English can align one phrase to several words.',
         'Open LXX’s English reference map is the authority for OT joins, including shifted Psalm numbers. Some coordinates, including Psalm titles, have no English counterpart. Verse correspondences are source claims and have not been independently verified.',
-        'The NT is the SBL Greek New Testament through MACULA. Token glosses are Berean and Cherith. No continuous NT English translation or NT sense classification is included.',
+        'The NT Greek is the SBL Greek New Testament through MACULA. Continuous English is the independent Berean Standard Bible (public domain); token glosses remain Berean and Cherith. No NT sense classification is included.',
+        f"The BSB English reader preserves {english_coverage['nonemptyVerses']:,} nonempty verses across 27 books and 260 chapters. {english_coverage['greekWithEnglish']:,} of {english_coverage['greekPassages']:,} Greek passages have English companions. Seven boundary adjustments retain original BSB references. The BSB leaves Romans 16:24 blank; Romans 16:25–27 are present in the English chapter but absent from the pinned MACULA Greek inventory.",
+        f"{literary_coverage['mappedRows']:,} attributed UBS quotation parallels are included from one-to-one cross-testament groups. {literary_coverage['multiMemberGroupsExcluded']} multi-member groups are excluded because membership does not establish each possible pair. No allusion or echo classifications are supplied. OpenBible links remain unclassified. UBS BHS/Greek coordinates are converted using pinned SIL versification tables; full source ranges are retained, with navigation at the start only.",
         'Lexical search groups occurrences by accent-insensitive spelling across sources. A spelling match does not establish a shared lexical identity or sense. Open LXX sense names belong to their exact source lemma.',
         f"{counts['mappedRows']:,} of {counts['inputRows']:,} OpenBible rows have uniquely mapped endpoints. {counts['unresolvedRows']:,} rows are omitted. Ranges retain both original endpoints. Navigation and incoming lookup use the range start only.",
         f"STEP’s brief lexicon includes {report['lexicon']['entries']:,} rows. {report['lexicon']['ambiguousKeys']:,} Strong’s identifiers return multiple entries. Missing and compound identifiers are left unmatched.",
@@ -322,11 +334,11 @@ def main():
     for key in ('lxx:wis','lxx:pssol'):
         row = corpus.coverage[key]
         notes.append(f"{next(b['name'] for b in corpus.books if b['id']==key)} has {row['passages']:,} passages, {row['tokens']:,} tokens, {row['lemma']:,} lemma annotations and {row['morphology']:,} morphology annotations.")
-    for name in ('macula.md','openlxx-CC0.txt','sblgnt.txt'):
+    for name in ('macula.md','openlxx-CC0.txt','sblgnt.txt','bsb.md','UBS-CC-BY-SA-4.0.md','UBS-adaptation.md','SIL-MIT.txt'):
         shutil.copyfile(ROOT / 'data/licenses' / name,OUT / 'notices' / name)
     shutil.copyfile(ROOT/'ATTRIBUTION.md',OUT/'notices/ATTRIBUTION.md')
     shutil.copyfile(LOCK,OUT/'notices/source-lock.json')
-    dataset = 'biblemap-v1-' + sha(LOCK)[:10] + '-' + sha(Path(__file__))[:10]
+    dataset = 'biblemap-v1-' + sha(LOCK)[:10] + '-' + sha(Path(__file__))[:10] + '-' + sha(ROOT/'scripts/english_translation.py')[:8] + '-' + sha(ROOT/'scripts/literary_sources.py')[:8]
     write('manifest.json',dict(version=1,dataset=dataset,books=corpus.books,sources=lock['sources'],
                                stats=stats,missingBooks=corpus.missing,coverage=notes))
     files = list(OUT.rglob('*.*'))

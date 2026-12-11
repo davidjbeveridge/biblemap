@@ -42,7 +42,7 @@ class Data(unittest.TestCase):
         for name, spec in json.loads(LOCK.read_text())['files'].items():
             verify(RAW/name, spec)
         self.assertEqual(set(MACULA_FIELDS),{'ref','text','after','lemma','morph','gloss','english','strong'})
-        self.assertEqual(set(s['id'] for s in self.manifest['sources']),{'openlxx','macula','step','openbible'})
+        self.assertEqual(set(s['id'] for s in self.manifest['sources']),{'openlxx','macula','step','openbible','bsb','ubs-parallels','sil-versification'})
         self.assertEqual(bucket('sbl:REV.1.7'),57)
         self.assertEqual(bucket('λογοσ'),127)
 
@@ -127,7 +127,8 @@ class Data(unittest.TestCase):
                             for e in shard('lexicon','G3056')))
         p = passage('sbl:REV.1.7')
         self.assertTrue(all(t[6]=='' and len(t)==8 for t in p['tokens']))
-        self.assertEqual(p['english'],'')
+        self.assertEqual(p['englishSource'],'bsb')
+        self.assertTrue(p['english'].startswith('Behold, He is coming with the clouds'))
         self.assertTrue(any(t[3] and t[4] for t in p['tokens']))
 
     def test_cross_reference_directions_ranges_and_counts(self):

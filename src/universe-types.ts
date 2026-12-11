@@ -1,3 +1,5 @@
+import type { LiteraryKind } from './types';
+
 /** All files are relative to the static data root (the directory containing universe.json).
  * Indices refer to zero-based positions in nodes. Passage indices precede lemma indices.
  * Binary files have no header. Buffer lengths follow directly from stats.
@@ -31,8 +33,11 @@ export interface Universe {
     lemmas: number;
     crossReferences: number;
     lexical: number;
+    literaryReferences?: number;
     edges: number;
   };
+  /** Each entry represents one attributed assertion, directed from the NT use to the OT source. */
+  literaryReferences?: {source:number;target:number;kind:LiteraryKind;id:string}[];
   /** float32LE [x,y,z] for each node */
   positionsFile: string;
   /** uint32LE [fromPassageIndex,toPassageIndex] per mapped OpenBible record, including parallel records.

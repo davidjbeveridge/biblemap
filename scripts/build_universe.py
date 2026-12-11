@@ -131,9 +131,20 @@ def generate(source=DATA, output=None):
     assert len(positions)==3*len(nodes)
     assert len(nodes) <= 2**32
 
+    literary = []
+    if manifest['stats'].get('literaryReferences', 0):
+        for n in range(128):
+            for pid, rows in read(f'literary-references/{n}.json').items():
+                for row in rows:
+                    if row['direction'] == 'outgoing':
+                        literary.append(dict(id=row['id'],source=ids[pid],target=ids[row['target']],kind=row['kind']))
+        literary.sort(key=lambda row: row['id'])
+    assert len(literary) == manifest['stats'].get('literaryReferences', 0)
+
     metadata = dict(version=1,dataset=manifest['dataset'],books=books,nodes=nodes,
+                    literaryReferences=literary,
                     stats=dict(nodes=len(nodes),passages=n_passages,lemmas=len(nodes)-n_passages,
-                               crossReferences=n_cross,lexical=n_lex,edges=n_cross+n_lex))
+                               crossReferences=n_cross,lexical=n_lex,literaryReferences=len(literary),edges=n_cross+n_lex+len(literary)))
     for prop,filename,values in [('positionsFile','positions',positions),('crossReferencesFile','references',refs),('lexicalFile','lexical',lex)]:
         blob = le_bytes(values)
         digest = hashlib.sha256(blob).hexdigest()[:16]

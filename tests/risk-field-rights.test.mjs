@@ -10,7 +10,7 @@ test('all shipped Macula tokens equal just their allowed source fields, includin
   const manifest = JSON.parse(await readFile(new URL('manifest.json',data)));
   const expected = manifest.books.filter(b => b.source === 'macula').reduce((n,b) => n+b.tokens,0);
   let headers, last = '', passages, count = 0, excluded = 0;
-  const allowedKeys = ['book','chapter','english','englishRef','greek','id','label','source','tokens','verse'].sort();
+  const allowedKeys = ['book','chapter','english','englishRef','englishSource','englishTranslationRefs','greek','id','label','source','tokens','verse'].sort();
   try {
     for await (const line of raw.readLines()) {
       const values = line.split('\t');
@@ -21,9 +21,12 @@ test('all shipped Macula tokens equal just their allowed source fields, includin
       if (key !== last) {
         last = key;
         const chapter = JSON.parse(await readFile(new URL('chapters/sbl-' + key + '.json',data)));
-        assert.deepEqual(Object.keys(chapter), ['passages']);
+        assert.deepEqual(Object.keys(chapter), ['passages','englishTranslation']);
+        assert.equal(chapter.englishTranslation.source,'bsb');
         passages = new Map(chapter.passages.map(p => {
-          assert.deepEqual(Object.keys(p).sort(), allowedKeys, p.id);
+          assert.deepEqual(Object.keys(p).filter(k=>k!=='englishTranslationNote').sort(), allowedKeys, p.id);
+          assert.equal(p.englishSource,'bsb');
+          if ('englishTranslationNote' in p) assert.equal(typeof p.englishTranslationNote,'string');
           return [p.verse, p];
         }));
       }
