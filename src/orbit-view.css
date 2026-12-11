@@ -1,0 +1,19 @@
+.orbit-host{isolation:isolate;background:#0a111a;overflow:hidden}
+.orbit-canvas,.orbit-overlay{display:block;position:absolute;inset:0;width:100%;height:100%}
+.orbit-canvas{cursor:grab;touch-action:none}
+.orbit-canvas:active{cursor:grabbing}
+.orbit-canvas.over-point{cursor:pointer}
+.orbit-overlay{pointer-events:none;overflow:hidden;color:#f2e2bd}
+.orbit-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.15;text-shadow:0 1px 2px #030710,0 0 6px #030710,1px 0 4px #030710,-1px 0 4px #030710}
+.orbit-label.book{font:500 12px/1.15 Georgia,"Times New Roman",serif;letter-spacing:.025em;color:#e8dfcb}
+.orbit-label.book::after{content:"";display:block;height:6px;width:1px;background:#ab9d79b3;position:absolute;left:50%;top:calc(100% + 2px)}
+.orbit-label.node{font:500 12px/1.15 Georgia,"Times New Roman",serif;color:#f6e7c8}
+.orbit-halo{position:absolute;left:0;top:0;width:0;height:0}
+.orbit-halo::before,.orbit-halo::after{content:"";display:block;position:absolute;left:-9px;top:-9px;border:1px solid #ffe7a8;border-radius:50%;width:18px;height:18px;box-sizing:border-box;box-shadow:0 0 6px #e6a54a5c}
+.orbit-halo::after{left:-13px;top:-13px;width:26px;height:26px;border-color:#dbb47570;box-shadow:none}
+.orbit-flag,.orbit-tooltip{position:absolute;white-space:nowrap;border:1px solid #aa977659;background:#101823ed;color:#f9e6bc;border-radius:2px;padding:4px 7px;font:11px/1.3 "Avenir Next","Segoe UI",sans-serif;letter-spacing:.01em}
+.orbit-flag{left:15px;top:-14px}.orbit-halo.flip .orbit-flag{left:auto;right:15px}
+.orbit-tooltip{color:#f2f0e8;border-color:#9cacc15c;z-index:2}
+.orbit-unavailable{position:absolute;inset:0;display:grid;place-content:center;padding:25px;background:#101720;color:#e1d9c8;text-align:center;font:15px/1.5 Georgia,serif}
+.orbit-overlay [hidden],.orbit-unavailable[hidden]{display:none!important}
+@media(max-width:600px){.orbit-label.book{font-size:10px}.orbit-label.node{font-size:11px}}

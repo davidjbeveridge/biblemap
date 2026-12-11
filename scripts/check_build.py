@@ -16,12 +16,18 @@ assert not re.search(r'(?:src|href)=[\"\']https?://', html), 'Initial document d
 manifest = json.loads((dist / 'data/manifest.json').read_text())
 assert manifest['stats']['tokens'] > 600000, 'Expected available OT plus NT, not a demo fixture'
 assert {b['testament'] for b in manifest['books']} == {'OT', 'NT'}
+universe = json.loads((dist / 'data/universe.json').read_text())
+assert universe['dataset'] == manifest['dataset']
+assert universe['stats']['nodes'] == manifest['stats']['passages'] + manifest['stats']['lemmas']
+assert universe['stats']['crossReferences'] == manifest['stats']['crossReferences']
+for key, count, width in [('positionsFile', universe['stats']['nodes'], 12), ('crossReferencesFile', universe['stats']['crossReferences'], 8), ('lexicalFile', universe['stats']['lexical'], 8)]:
+    assert (dist / 'data' / universe[key]).stat().st_size == count * width
 assets = [p for p in (dist / 'assets').glob('*') if p.suffix in ('.js', '.css')]
 result = {
     'files': len(files), 'bytes': sum(p.stat().st_size for p in files),
     'largestAsset': max((p.stat().st_size, str(p.relative_to(dist))) for p in files),
     'applicationAssetsGzipBytes': sum(len(gzip.compress(p.read_bytes(), mtime=0)) for p in assets),
-    'corpus': manifest['stats'],
+    'corpus': manifest['stats'], 'graph': universe['stats'],
 }
 print(json.dumps(result, indent=2, ensure_ascii=False))
 out = root / 'test-results'

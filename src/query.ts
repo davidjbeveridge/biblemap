@@ -1,7 +1,7 @@
 import { bcv_parser } from 'bible-passage-reference-parser/esm/bcv_parser.js';
 import * as en from 'bible-passage-reference-parser/esm/lang/en.js';
 import { JsonCache } from './query-cache.js';
-import type {Book, Chapter, CrossReference, Filters, GraphResult, LexicalEntry, Manifest, MapEdge, MapNode, Passage, Query, Result, WordResult} from './types';
+import type {Book, Chapter, ConnectionPage, CrossReference, DirectConnection, Filters, GraphResult, LexicalEntry, Manifest, MapEdge, MapNode, Passage, Query, Result, WordResult} from './types';
 
 export const PAGE_SIZE = 12;
 export const normalizeGreek = (s:string) => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('ς','σ');
@@ -12,7 +12,7 @@ export function bucket(key:string) {
 }
 type Posting = [string,number];
 type Directory = [string,string,number][];
-type Candidate = {node:MapNode; edge:MapEdge};
+type Candidate = DirectConnection;
 type Neighbors = () => Iterable<Candidate>;
 type Options = {base?:string; fetch?:typeof fetch; maxBytes?:number; maxFiles?:number};
 const dictGet = <T>(obj:Record<string,T>,k:string) => Object.hasOwn(obj,k) ? obj[k] : undefined;
@@ -39,17 +39,22 @@ export function createQueryEngine(o:Options={}) {
     return b;
   };
   const chapter = (b:Book,n:number,s:AbortSignal) => cache.read<Chapter>(`chapters/${b.id.replace(':','-')}/${n}.json`,s);
-  async function passage(id:string,m:Manifest,s:AbortSignal) {
+  async function locatePassage(id:string,m:Manifest,s:AbortSignal) {
     const parts = nativeParts(id);
     if (!parts) return undefined;
-    const b = books(m).get(parts[1]);
-    if (!b || !b.chapters.includes(Number(parts[2]))) return undefined;
-    return (await chapter(b,Number(parts[2]),s)).passages.find(p => p.id === id);
+    const book = books(m).get(parts[1]), n = Number(parts[2]);
+    if (!book || !book.chapters.includes(n)) return undefined;
+    const data = await chapter(book,n,s);
+    const p = data.passages.find(p=>p.id===id && p.book===book.id && p.chapter===n);
+    return p ? {passage:p, chapter:data} : undefined;
+  }
+  async function requireLocation(id:string,m:Manifest,s:AbortSignal) {
+    const loc = await locatePassage(id,m,s);
+    if (!loc) throw new Error(`Passage not found in this dataset: ${id.slice(0,128)}`);
+    return loc;
   }
   async function requirePassage(id:string,m:Manifest,s:AbortSignal) {
-    const p = await passage(id,m,s);
-    if (!p) throw new Error(`Passage not found in this dataset: ${id.slice(0,128)}`);
-    return p;
+    return (await requireLocation(id,m,s)).passage;
   }
   async function lookup<T>(dir:string,key:string,s:AbortSignal) {
     const index = await cache.read<Record<string,T>>(`${dir}/${bucket(key)}.json`,s);
@@ -60,7 +65,7 @@ export function createQueryEngine(o:Options={}) {
     if (!text || text.length>180) return [];
     if (/^(lxx|sbl):/.test(text)) {
       const book = books(m).get(text);
-      const first = book?.chapters.length ? (await chapter(book,book.chapters[0],s)).passages[0] : await passage(text,m,s);
+      const first = book?.chapters.length ? (await chapter(book,book.chapters[0],s)).passages[0] : (await locatePassage(text,m,s))?.passage;
       return first ? [first] : [];
     }
     // The English parser does not recognize every edition title (e.g. Psalms
@@ -142,13 +147,33 @@ export function createQueryEngine(o:Options={}) {
           id:edgeId('cross_reference',from,to,r.sourceRef,r.targetRef),source:from,target:to,kind:'cross_reference',
           label:'OpenBible cross-reference', evidence:`OpenBible.info: ${r.sourceRef} → ${r.targetRef}. ${r.votes} votes. ${refNote}`,votes:r.votes
         };
-        yield {node:passageNode(r.target,m),edge};
+        yield {node:passageNode(r.target,m),edge,reference:r};
         if (++seen % 2 === 0) {const w = words.next(); if (!w.done) yield w.value;}
       }
       yield* words;
     };
   }
 
+  async function connections(q:Extract<Query,{type:'connections'}>,m:Manifest,s:AbortSignal):Promise<ConnectionPage> {
+    const id = q.id.startsWith('lemma:') ? 'lemma:'+normalizeGreek(unwrap(q.id)) : q.id;
+    if (id.startsWith('lemma:') && !(await directory(s)).some(r=>r[0]===unwrap(id)))
+      throw new Error('Lemma spelling not found in this dataset.');
+    const offset = clamp(q.offset ?? 0,0,Number.MAX_SAFE_INTEGER);
+    const limit = clamp(q.limit ?? 24,1,120);
+    const iterate = await neighbors(id,q.filters,m,s);
+    const items:DirectConnection[] = [];
+    const adjacent = new Set<string>();
+    let total = 0;
+    for (const c of iterate()) {
+      // A mapped cross-reference to its own passage appears in both directions in the
+      // inverse lookup. It represents one source record. Preserve all parallel records.
+      if (c.reference?.direction==='incoming' && c.node.id===id) continue;
+      adjacent.add(c.node.id);
+      if (total>=offset && items.length<limit) items.push(c);
+      if (++total%2048===0) {await new Promise<void>(ok=>setTimeout(ok,0)); s.throwIfAborted();}
+    }
+    return {id,items,total,neighbors:adjacent.size,offset:Math.min(offset,total),limit};
+  }
   async function graph(seed:string,f:Filters,expanded:string[],m:Manifest,s:AbortSignal):Promise<GraphResult> {
     const limit = cap(f);
     const requests = new Set(expanded.slice(0,24));
@@ -303,6 +328,8 @@ export function createQueryEngine(o:Options={}) {
     switch(q.type) {
       case 'manifest':return m;
       case 'passage':return requirePassage(q.id,m,s);
+      case 'chapter':return (await requireLocation(q.id,m,s)).chapter;
+      case 'connections':return connections(q,m,s);
       case 'resolve':return resolve(q.query,m,s);
       case 'search':return search(q.query,m,s);
       case 'graph':return graph(q.seed,q.filters,q.expanded ?? [],m,s);

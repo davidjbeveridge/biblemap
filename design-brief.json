@@ -1,0 +1,254 @@
+{
+  "version": "1.0",
+  "artifact": {
+    "name": "BibleMap",
+    "surface": "Full corpus 3D exploration and source reader",
+    "platform": "Web browser, static files",
+    "scope": "broad-redesign",
+    "required_states": [
+      "entire corpus",
+      "selected passage",
+      "word study",
+      "chapter",
+      "filtered graph",
+      "lens",
+      "mobile",
+      "WebGL unavailable"
+    ]
+  },
+  "product_truth": {
+    "audience": "Literate Bible readers exploring interpretive questions",
+    "primary_job": "Explore real source connections and read their context without losing the graph",
+    "required_content": [
+      "All45056 nodes and800715 edges available",
+      "Complete Greek verse and chapter",
+      "Source-attributed glosses, sources and missing coverage",
+      "Editable local lenses"
+    ],
+    "fixed_strings": [
+      "BibleMap"
+    ],
+    "prohibited_inventions": [
+      "Graph distances imply meaning",
+      "Verse boundaries are sentence boundaries",
+      "Token glosses are a fluent English translation",
+      "Unclassified references are quotations"
+    ],
+    "functional_requirements": [
+      "Full graph without displaycap",
+      "Node click opens visible reader",
+      "Chapter context",
+      "Filters and scalable rendering",
+      "Lens preservation"
+    ]
+  },
+  "creative_direction": {
+    "mode": "broad-redesign",
+    "core_idea": "An illuminated spatial atlas with a tangible paper reading desk",
+    "emotional_target": [
+      "Curiosity",
+      "orientation",
+      "precise discovery"
+    ],
+    "composition": "Dark three-column full-height workspace: slim library, immersive3Dcorpus, warm persistent reader",
+    "geometry": "Actual data clouds, book clusters and usage-centroid word nodes",
+    "material": "Ink field, brass lines, luminous gold/teal/violet points, matte paper reader",
+    "typography": "Palatino/Georgia editorial titles and Greek; systemsans controls",
+    "color_strategy": "Gold OT, teal NT, violet words; paper text contrast",
+    "image_language": "Real GPU-rendered corpus, no decorative stock stars",
+    "density": "Dense complete graph, paginated readings and accessible list"
+  },
+  "signature_moves": [
+    "Full corpus luminous3D sculpture",
+    "Immediate source reader on click",
+    "Continuous orbit and explicit focused view"
+  ],
+  "experience_composition": {
+    "identity_fidelity": "evolve",
+    "experience_freedom": "broad",
+    "medium": "web",
+    "exposure_frequency": "repeated study",
+    "task_criticality": "scholarly navigation",
+    "production_budget": "Existing checkout; bounded GPU buffers; no paidmedia",
+    "score_path": "PLAN.md",
+    "craft_plan_path": "PLAN.md",
+    "selected_archive": ".visual-proof/studies/three-directions.png",
+    "protected_qualities": [
+      "Complete corpus accessible",
+      "Source fidelity",
+      "Clear reading hierarchy"
+    ]
+  },
+  "signature_experience": {
+    "ambition_level": "showcase",
+    "experience_promise": "Move from complete corpus to a real word or verse in one continuous workspace",
+    "defining_moment": "Orbit the real full graph, select a point, and see complete source text without replacing the map",
+    "design_integration": "3D scene is the primary working tool; labels and reader remain semantic DOM",
+    "must_survive_simplification": [
+      "Full data projection",
+      "Clickable points",
+      "Source reader and entiregraph toggle"
+    ],
+    "may_simplify": [
+      "Ambient pointglow on reduced GPU capability"
+    ],
+    "first_proof": ".visual-proof/first-3d.png",
+    "temporal_evidence_required": true
+  },
+  "anti_patterns": [
+    "Nine-node default pretending to be whole graph",
+    "Noninteractive decorative3D",
+    "Hidden text inspection",
+    "Unlabeled verse excerpts",
+    "Fake semantic distances"
+  ],
+  "existing_system": {
+    "token_sources": [
+      "src/types.ts",
+      "data/source-lock.json"
+    ],
+    "reusable_components": [
+      "Worker query engine",
+      "Source data",
+      "Lens validation",
+      "Local IndexedDB",
+      "Original SVG icons"
+    ],
+    "platform_conventions": [
+      "Search",
+      "Tabs",
+      "Expandablewordanalysis",
+      "Keyboard list"
+    ],
+    "allowed_deviations": [
+      "Replace2DCytoscape withThree",
+      "Replace paper canvas with darkvolume"
+    ]
+  },
+  "imagery": {
+    "roles": [
+      "Live actualdatagraph"
+    ],
+    "generation_allowed": false,
+    "prohibited_regions": [
+      "Rendered source text",
+      "Controls"
+    ],
+    "asset_constraints": [
+      "No external imagery required; original renderer and SVG"
+    ]
+  },
+  "motion": {
+    "roles": [
+      "Orbit depth",
+      "Explicit focus camera move"
+    ],
+    "generated_video_allowed": false,
+    "reduced_motion": "No autonomous rotation; focus snaps when requested",
+    "performance_constraints": [
+      "GPU typedbuffer drawcalls",
+      "Pause offscreen",
+      "Dispose resources",
+      "No fake simulation"
+    ]
+  },
+  "copy": {
+    "voice": [
+      "Direct",
+      "Source-aware",
+      "Exploratory"
+    ],
+    "avoid": [
+      "Unsupported certainty",
+      "Fake translation",
+      "Decorativejargon"
+    ],
+    "character_constraints": [
+      "Compactcontrols; completecontent"
+    ],
+    "legal_or_exact_copy": [
+      "Source notices",
+      "Source Greek"
+    ]
+  },
+  "responsive_and_accessibility": {
+    "content_priority": [
+      "Graph",
+      "Search and scope",
+      "Selectedreader"
+    ],
+    "viewports": [
+      "1512x982",
+      "1440x900",
+      "1024x768",
+      "390x844"
+    ],
+    "keyboard_and_focus": [
+      "Semantic buttons",
+      "Paginated fullgraphlist",
+      "Searchshortcut",
+      "Dialogescape"
+    ],
+    "contrast_and_text": [
+      "Paperreader darktext",
+      "Readablecontrols"
+    ],
+    "touch_and_pointer": [
+      "Orbitdrag",
+      "Clicktoinspect",
+      "Collapsedmobile reader",
+      "Fitcontrol"
+    ]
+  },
+  "implementation": {
+    "repository_constraints": [
+      "Existingcheckout; preserve sources; no publicdeploy"
+    ],
+    "technology": [
+      "Three.js",
+      "TypeScript",
+      "WebGL",
+      "WebWorker",
+      "Static binarygraph"
+    ],
+    "performance": [
+      "Allnodes andedges indexed",
+      "Fourcompact buffers",
+      "No pernode DOM or mesh"
+    ],
+    "out_of_scope": [
+      "Publicdeployment",
+      "New scholarly assertions",
+      "New translation",
+      "AI generated senses"
+    ]
+  },
+  "acceptance": {
+    "rendered_states": [
+      "entire corpus",
+      "selected passage",
+      "word study",
+      "chapter",
+      "filtered graph",
+      "lens",
+      "mobile",
+      "WebGL unavailable"
+    ],
+    "core_workflow": [
+      "Entiregraph\u2192clickverse\u2192readsource\u2192readchapter\u2192word\u2192filter\u2192lens export/import"
+    ],
+    "critic_threshold": 9,
+    "deterministic_checks": [
+      "Allbinaryendpoints match source",
+      "Actualpointerclick result",
+      "Counts matchfilter",
+      "Sourceverseequality",
+      "No mobileoverflow"
+    ],
+    "build_and_test_commands": [
+      "npm test",
+      "npm run build",
+      "npm run test:ui"
+    ]
+  }
+}

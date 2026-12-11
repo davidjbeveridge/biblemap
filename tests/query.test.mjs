@@ -114,3 +114,73 @@ test('default loader calls browser fetch with its global receiver',async()=>{
     assert.equal((await engine.run({type:'manifest'})).version,1);
   } finally {globalThis.fetch=saved;}
 });
+
+test('chapter queries return every source verse and token unchanged in native order; missing IDs cannot select a nearby chapter',async()=>{
+  const reads=[];
+  const e=createQueryEngine({fetch:p=>{reads.push(p);return diskFetch(p);}});
+  for (const [id,path] of [
+    ['sbl:REV.1.7','/data/chapters/sbl-REV/1.json'],
+    ['lxx:exod.37.4-5','/data/chapters/lxx-exod/37.json'],
+    ['lxx:jer.25.1','/data/chapters/lxx-jer/25.json']
+  ]) {
+    const expected=await (await diskFetch(path)).json();
+    const chapter=await e.run({type:'chapter',id});
+    assert.deepEqual(chapter,expected);
+    assert.ok(chapter.passages.some(p=>p.id===id));
+    assert.ok(chapter.passages.every(p=>p.greek && p.tokens.length));
+    assert.equal(reads.filter(p=>p===path).length,1);
+  }
+  const readsBefore=reads.length;
+  for(const id of ['sbl:REV.1.999','sbl:REV.999.1','sbl:UNKNOWN.1.1','Rev.1.7','lemma:νεφελη']) {
+    await assert.rejects(e.run({type:'chapter',id}),/Passage not found/);
+  }
+  assert.equal(reads.length,readsBefore);
+  assert.deepEqual(reads,['/data/manifest.json','/data/chapters/sbl-REV/1.json','/data/chapters/lxx-exod/37.json','/data/chapters/lxx-jer/25.json']);
+});
+
+test('all direct connections remain pageable beyond the graph cap without fetching neighboring chapters',async()=>{
+  const id='sbl:REV.1.7', reads=[];
+  const e=createQueryEngine({fetch:p=>{reads.push(p);return diskFetch(p);}});
+  const filters={...defaults,extras:true,limit:1};
+  const q={type:'connections',id,filters,limit:9};
+  const first=await e.run(q), rows=[...first.items];
+  assert.ok(first.total>80 && first.neighbors>80);
+  assert.ok(first.neighbors<first.total,'distinct nodes and source records differ');
+  for(let offset=rows.length;offset<first.total;offset+=9) {
+    const page=await e.run({...q,offset});
+    assert.equal(page.offset,offset);assert.equal(page.total,first.total);
+    rows.push(...page.items);
+  }
+  const refsPath=reads.find(p=>p.includes('/references/'));
+  const indexed=(await (await diskFetch(refsPath)).json())[id];
+  const referenceKey=r=>JSON.stringify([r.target,r.sourceRef,r.targetRef,r.votes,r.direction]);
+  const refs=rows.filter(r=>r.reference);
+  assert.deepEqual(refs.map(c=>referenceKey(c.reference)).sort(),indexed.map(referenceKey).sort());
+  assert.equal(rows.length,first.total); assert.equal(new Set(rows.map(c=>c.node.id)).size,first.neighbors);
+  assert.ok(refs.some(c=>c.reference.targetRef.includes('-')));
+  for(const {node,edge,reference:r} of refs){
+    assert.equal(node.id,r.target);
+    assert.deepEqual([edge.source,edge.target],r.direction==='outgoing'?[id,r.target]:[r.target,id]);
+  }
+  const ot=await e.run({...q,filters:{...filters,testament:'OT',relations:'cross_reference'},limit:120});
+  assert.equal(ot.total,refs.filter(c=>c.node.testament==='OT').length);
+  assert.ok(ot.items.every(c=>c.reference && c.node.testament==='OT'));
+  assert.deepEqual((await e.run({...q,offset:first.total})).items,[]);
+  assert.deepEqual(reads.filter(p=>p.includes('/chapters/')),['/data/chapters/sbl-REV/1.json']);
+  await assert.rejects(e.run({...q,id:'sbl:REV.1.999'}),/not found/);
+});
+
+test('direct connections for a spelling map to distinct passages within testament scope',async()=>{
+  const e=createQueryEngine({fetch:diskFetch}),id='lemma:νεφέλη';
+  const filters={...defaults,testament:'NT',relations:'lexical',limit:1};
+  const q={type:'connections',id,filters,limit:120};
+  const links=await e.run(q);
+  assert.equal(links.id,'lemma:νεφελη'); assert.equal(links.total,links.neighbors);
+  assert.ok(links.total>1);
+  assert.ok(links.items.every(c=>c.node.testament==='NT' && c.edge.kind==='lexical' && c.edge.target===links.id && !c.reference));
+  const word=await e.run({type:'word',lemma:'νεφέλη',filters});
+  assert.equal(word.graph.total-1,links.neighbors);
+  const none=await e.run({...q,filters:{...filters,relations:'cross_reference'}});
+  assert.equal(none.total,0);
+  assert.equal((await e.run({...q,limit:1000})).limit,120);
+});

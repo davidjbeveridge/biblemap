@@ -1,0 +1,51 @@
+{
+  "plan": {
+    "path": "preservation-plan.json",
+    "sha256": "1e2318114dfe7901ca31d7637cdb937688085827beaaa325580624ae7c7767a3"
+  },
+  "baseline": {
+    "path": ".visual-proof/before/observation.json",
+    "sha256": "ca259c18867f0affab9c9bf978bc482b954f1c0fcdf1192eb6945a4272d63ed8"
+  },
+  "candidate": {
+    "path": ".visual-proof/after-complete/observation.json",
+    "sha256": "3c8388d24b97c2509260f87512b8270dc83acdec18e7fd2247359d7efcf462c2"
+  },
+  "items": [
+    {
+      "id": "name",
+      "context": "desktop",
+      "reviewer": "active root, non-isolated",
+      "finding": "BibleMap name and original mark remain visible in the header; overall palette and layout were reopened by the user.",
+      "status": "preserved"
+    },
+    {
+      "id": "sources",
+      "context": "desktop",
+      "reviewer": "active root, non-isolated",
+      "finding": "Source dialog retains every source notice and missing-book disclosure; browser assertion and captured dialog inspected.",
+      "status": "preserved"
+    },
+    {
+      "id": "search",
+      "context": "desktop",
+      "reviewer": "active root, non-isolated",
+      "finding": "Passage/Greek search retains source lookup, now flies the3Dcamera and opens the reader; actual search flows passed.",
+      "status": "preserved"
+    },
+    {
+      "id": "lens",
+      "context": "desktop",
+      "reviewer": "active root, non-isolated",
+      "finding": "Study lens editor remains accessible and browser-tested save/import/export persist the exact question and assumptions.",
+      "status": "preserved"
+    },
+    {
+      "id": "source-truth",
+      "context": "desktop",
+      "reviewer": "active root, non-isolated",
+      "finding": "Complete source verse is shown verbatim and independently tested against source JSON; contextual glosses remain attributed, and chapter boundaries are not presented as sentence boundaries.",
+      "status": "preserved"
+    }
+  ]
+}

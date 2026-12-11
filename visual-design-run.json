@@ -1,0 +1,781 @@
+{
+  "schema_version": 1,
+  "task": {
+    "id": "biblemap-3d",
+    "summary": "Replace restricted atlas with full corpus 3D explorer and discoverable complete text reader",
+    "scope": "broad-redesign",
+    "ambition": "showcase",
+    "experience_freedom": "broad",
+    "identity_fidelity": "evolve"
+  },
+  "route": [
+    "xenia-discovery",
+    "xenia-design-research",
+    "naming-if-needed",
+    "xenia-creative-seeds",
+    "xenia-direction-explorer",
+    "xenia-ambition-amplifier",
+    "xenia-visual-metaphor",
+    "xenia-media-router",
+    "xenia-experience-lab",
+    "experience-composition",
+    "xenia-image-enrichment",
+    "xenia-iconography",
+    "xenia-motion-enrichment",
+    "concept-visualization",
+    "studio-review-or-delegated-selection",
+    "xenia-brief-forge",
+    "signature-prototype",
+    "implementation",
+    "rendered-proof",
+    "xenia-critic-loop",
+    "xenia-subtraction",
+    "xenia-ai-tell-audit",
+    "xenia-copy-polish",
+    "xenia-production-gate",
+    "user-feedback-and-iteration"
+  ],
+  "assumptions": [
+    "Chrome remains the validated browser; physical mobile GPUs not tested.",
+    "No public deployment."
+  ],
+  "artifacts": {},
+  "techniques": [
+    {
+      "id": "external-entropy",
+      "skill": "xenia-creative-seeds",
+      "status": "applied",
+      "rationale": "Reproducible direction matrix with24-candidate pool; seed biblemap-3d.",
+      "evidence": [
+        "PLAN.md",
+        ".visual-proof/studies/three-directions.png",
+        "test-results/browser.json"
+      ]
+    },
+    {
+      "id": "ambitious-directions",
+      "skill": "xenia-direction-explorer",
+      "status": "applied",
+      "rationale": "Three materially different rendered composition studies; midnight atlas selected.",
+      "evidence": [
+        "PLAN.md",
+        ".visual-proof/studies/three-directions.png",
+        "test-results/browser.json"
+      ]
+    },
+    {
+      "id": "ambition-amplification",
+      "skill": "xenia-ambition-amplifier",
+      "status": "applied",
+      "rationale": "Complete corpus and full chapter access replace a constrained neighborhood.",
+      "evidence": [
+        "PLAN.md",
+        ".visual-proof/studies/three-directions.png",
+        "test-results/browser.json"
+      ]
+    },
+    {
+      "id": "fresh-context-critic",
+      "skill": "xenia-critic-loop",
+      "status": "skipped",
+      "rationale": "Skipped under explicit user instruction: no unrequested agent review or verdict gate. Root inspected actual renders without inventing an independent score.",
+      "evidence": [
+        "PLAN.md",
+        ".visual-proof/studies/three-directions.png",
+        "test-results/browser.json"
+      ]
+    },
+    {
+      "id": "image-enrichment",
+      "skill": "xenia-image-enrichment",
+      "status": "applied",
+      "rationale": "Real GPU corpus is the image; no decorative photography or paid generation required.",
+      "evidence": [
+        "PLAN.md",
+        ".visual-proof/studies/three-directions.png",
+        "test-results/browser.json"
+      ]
+    },
+    {
+      "id": "motion-enrichment",
+      "skill": "xenia-motion-enrichment",
+      "status": "applied",
+      "rationale": "User-controlled orbit, focus transition, reduced-motion and fallback tested.",
+      "evidence": [
+        "PLAN.md",
+        ".visual-proof/studies/three-directions.png",
+        "test-results/browser.json"
+      ]
+    },
+    {
+      "id": "subtraction",
+      "skill": "xenia-subtraction",
+      "status": "applied",
+      "rationale": "Removed parchment framing, redundant hero/footer claims and duplicate2Ddependency; reduced line accumulation while retaining every edge.",
+      "evidence": [
+        "PLAN.md",
+        ".visual-proof/studies/three-directions.png",
+        "test-results/browser.json"
+      ]
+    },
+    {
+      "id": "ai-tell-removal",
+      "skill": "xenia-ai-tell-audit",
+      "status": "applied",
+      "rationale": "No ornamental scene or fake stars; glow belongs to actual data. Dialog blur and edge glow retained for their function.",
+      "evidence": [
+        "PLAN.md",
+        ".visual-proof/studies/three-directions.png",
+        "test-results/browser.json"
+      ]
+    },
+    {
+      "id": "copy-rewrite",
+      "skill": "xenia-copy-polish",
+      "status": "applied",
+      "rationale": "Complete verse, Read chapter and Entire graph clarify scope; source glosses remain explicitly labeled.",
+      "evidence": [
+        "PLAN.md",
+        ".visual-proof/studies/three-directions.png",
+        "test-results/browser.json"
+      ]
+    }
+  ],
+  "gate": {
+    "status": "FAIL",
+    "report": ".visual-proof/design-gate.json",
+    "policy_override": "Numeric critic certificate intentionally not claimed: user requires executable evidence, not agent verdicts. Functional and preservation checks passed."
+  },
+  "workflow": {
+    "schema_version": 1,
+    "mode": "autopilot",
+    "media": [
+      "web"
+    ],
+    "delivery_stage": "production",
+    "stage": "deliver",
+    "scope": "broad-redesign",
+    "knowledge": [
+      {
+        "status": "confirmed",
+        "source": "User feedback",
+        "fact": "Full corpus must be explorable; clicking nodes must expose complete source text."
+      }
+    ],
+    "research": [
+      {
+        "source": "Existing source corpus, pinned notices, Three.js official BufferGeometry and OrbitControls documentation",
+        "finding": "Typed GPU indices can represent the whole graph without per-node meshes."
+      }
+    ],
+    "metaphors": [
+      {
+        "name": "Illuminated atlas",
+        "boundary": "Actual data points and edges, not decorative stars; distances are layout only."
+      }
+    ],
+    "decisions": [
+      {
+        "decision": "Reimagine the whole interaction",
+        "evidence": ".visual-proof/studies/three-directions.png"
+      },
+      {
+        "decision": "No independent critic or numeric score prerequisite",
+        "source": "User AGENTS.md: executable checks and observed task evidence; no agent verdict is a prerequisite."
+      }
+    ],
+    "candidates": [
+      {
+        "id": "midnight-atlas",
+        "status": "selected",
+        "evidence": ".visual-proof/studies/three-directions.png"
+      },
+      {
+        "id": "armillary-archive",
+        "status": "retained",
+        "evidence": ".visual-proof/studies/three-directions.png"
+      },
+      {
+        "id": "folded-concordance",
+        "status": "retained",
+        "evidence": ".visual-proof/studies/three-directions.png"
+      }
+    ],
+    "selection": {
+      "id": "midnight-atlas",
+      "status": "delegated",
+      "source": "User requested autonomous redesign/reimplementation with Xenia.",
+      "protected": [
+        "BibleMap identity",
+        "Source truth",
+        "Search and lens paths"
+      ]
+    },
+    "assets": [
+      {
+        "id": "corpus-renderer",
+        "medium": "3d",
+        "status": "ready",
+        "required": true,
+        "purpose": "Explore actual full source graph",
+        "meaning": "Connection and context without semantic certainty",
+        "rights": "cleared",
+        "evidence": [
+          "desktop",
+          "mobile",
+          "motion"
+        ]
+      },
+      {
+        "id": "original-icons",
+        "medium": "icon",
+        "status": "ready",
+        "required": true,
+        "purpose": "Recognizable controls",
+        "meaning": "Navigation, reading, filtering",
+        "rights": "cleared",
+        "evidence": [
+          "desktop",
+          "mobile"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "desktop",
+        "kind": "render",
+        "inspection": "inspected",
+        "source_hashes": {
+          "index.html": "711cbc902c7a3f8b434ad6be6bfd4078872715d61dce21096a3208ccb941826a",
+          "src/main.ts": "a898c7a3133f87866a7e9cf4f65b905b46c2d3a7202325b10a2010d13eabd8b6",
+          "src/style.css": "73bcdeb2997f417528896cee94e96f16f0084c97d3b4fb33a76d4414d158b8c2",
+          "src/ui-art.ts": "541177d261a93e5af4fc8196ad2c22877f2c93173e3906c787be500e5102edcd",
+          "src/ui-graph.ts": "51c6ea1bd51afca011207d5ffb60f2292481423b914ef8e18abb0088aaa0507a",
+          "src/orbit-view.css": "ac7695c91821be82368641e80d38a2f1376890d6d0ccb25bf6544fec6d7a0d8c",
+          "src/ui-store.ts": "dc1f21099e08c4f48402d2c31c19e8bfc579634a62ad9de1a292efda6e881a2c",
+          "src/query.ts": "daa33dcc0be3161626c68c83e78dbf79116f6ac1eebf75c2863d1b059b8f13a4",
+          "src/query-cache.ts": "68624f9afcb2f98f809b74de7aed1e899ed2ccb4c89d4a952f53b3578ee82278",
+          "src/lens-validation.ts": "529955a10fd9ea5d739c08bbb810cefae749905ac8a24c5777036db6a3015eb8",
+          "src/universe-types.ts": "b2c51c6b21190eb7bd60a43d010200db3fc830d01d2170257c838399e1c992db",
+          "src/universe-filter.ts": "320bdf1c87e8e6d8da3b3afbcde4d90ca79e9b01da4a797d38b18c9b2005435e",
+          "src/worker.ts": "aad4624cc44bf2b7164796734f52c9df2ea1c3af3675981e235191a92455b382",
+          "src/types.ts": "47f78a94b6d1a2b610fc26f90490c149212667a5bb1f9160a7fb2739f2d06fb2",
+          "scripts/build_universe.py": "fd792a7f0e95ac124e083554c9d3baa95fdf566e63a64569762a9e2a5fdc80b0",
+          "package-lock.json": "6bba35e768f23f96941e782d5fadde0e1c6c0ea2be65e8e3336d420ad0e8af65",
+          "public/data/manifest.json": "f2d8ada2472104a0a775003423f964ff4a54b0b5283c9e56577e44c2eab945a0",
+          "public/data/universe.json": "851c7808bdfef3ce356b52a5d6b2d9b63215e36861a022410306b034a679127f"
+        },
+        "path": "test-results/desktop-3d.png",
+        "sha256": "d0a459233d383055513267d22902ad024d87bc6a006d28dda454924e35fac9a3"
+      },
+      {
+        "id": "mobile",
+        "kind": "render",
+        "inspection": "inspected",
+        "source_hashes": {
+          "index.html": "711cbc902c7a3f8b434ad6be6bfd4078872715d61dce21096a3208ccb941826a",
+          "src/main.ts": "a898c7a3133f87866a7e9cf4f65b905b46c2d3a7202325b10a2010d13eabd8b6",
+          "src/style.css": "73bcdeb2997f417528896cee94e96f16f0084c97d3b4fb33a76d4414d158b8c2",
+          "src/ui-art.ts": "541177d261a93e5af4fc8196ad2c22877f2c93173e3906c787be500e5102edcd",
+          "src/ui-graph.ts": "51c6ea1bd51afca011207d5ffb60f2292481423b914ef8e18abb0088aaa0507a",
+          "src/orbit-view.css": "ac7695c91821be82368641e80d38a2f1376890d6d0ccb25bf6544fec6d7a0d8c",
+          "src/ui-store.ts": "dc1f21099e08c4f48402d2c31c19e8bfc579634a62ad9de1a292efda6e881a2c",
+          "src/query.ts": "daa33dcc0be3161626c68c83e78dbf79116f6ac1eebf75c2863d1b059b8f13a4",
+          "src/query-cache.ts": "68624f9afcb2f98f809b74de7aed1e899ed2ccb4c89d4a952f53b3578ee82278",
+          "src/lens-validation.ts": "529955a10fd9ea5d739c08bbb810cefae749905ac8a24c5777036db6a3015eb8",
+          "src/universe-types.ts": "b2c51c6b21190eb7bd60a43d010200db3fc830d01d2170257c838399e1c992db",
+          "src/universe-filter.ts": "320bdf1c87e8e6d8da3b3afbcde4d90ca79e9b01da4a797d38b18c9b2005435e",
+          "src/worker.ts": "aad4624cc44bf2b7164796734f52c9df2ea1c3af3675981e235191a92455b382",
+          "src/types.ts": "47f78a94b6d1a2b610fc26f90490c149212667a5bb1f9160a7fb2739f2d06fb2",
+          "scripts/build_universe.py": "fd792a7f0e95ac124e083554c9d3baa95fdf566e63a64569762a9e2a5fdc80b0",
+          "package-lock.json": "6bba35e768f23f96941e782d5fadde0e1c6c0ea2be65e8e3336d420ad0e8af65",
+          "public/data/manifest.json": "f2d8ada2472104a0a775003423f964ff4a54b0b5283c9e56577e44c2eab945a0",
+          "public/data/universe.json": "851c7808bdfef3ce356b52a5d6b2d9b63215e36861a022410306b034a679127f"
+        },
+        "path": "test-results/mobile-3d.png",
+        "sha256": "460ee526a03bb9413e99ba0761cee634b05e381433cecb14bc00514314596a54"
+      },
+      {
+        "id": "reader",
+        "kind": "render",
+        "inspection": "inspected",
+        "source_hashes": {
+          "index.html": "711cbc902c7a3f8b434ad6be6bfd4078872715d61dce21096a3208ccb941826a",
+          "src/main.ts": "a898c7a3133f87866a7e9cf4f65b905b46c2d3a7202325b10a2010d13eabd8b6",
+          "src/style.css": "73bcdeb2997f417528896cee94e96f16f0084c97d3b4fb33a76d4414d158b8c2",
+          "src/ui-art.ts": "541177d261a93e5af4fc8196ad2c22877f2c93173e3906c787be500e5102edcd",
+          "src/ui-graph.ts": "51c6ea1bd51afca011207d5ffb60f2292481423b914ef8e18abb0088aaa0507a",
+          "src/orbit-view.css": "ac7695c91821be82368641e80d38a2f1376890d6d0ccb25bf6544fec6d7a0d8c",
+          "src/ui-store.ts": "dc1f21099e08c4f48402d2c31c19e8bfc579634a62ad9de1a292efda6e881a2c",
+          "src/query.ts": "daa33dcc0be3161626c68c83e78dbf79116f6ac1eebf75c2863d1b059b8f13a4",
+          "src/query-cache.ts": "68624f9afcb2f98f809b74de7aed1e899ed2ccb4c89d4a952f53b3578ee82278",
+          "src/lens-validation.ts": "529955a10fd9ea5d739c08bbb810cefae749905ac8a24c5777036db6a3015eb8",
+          "src/universe-types.ts": "b2c51c6b21190eb7bd60a43d010200db3fc830d01d2170257c838399e1c992db",
+          "src/universe-filter.ts": "320bdf1c87e8e6d8da3b3afbcde4d90ca79e9b01da4a797d38b18c9b2005435e",
+          "src/worker.ts": "aad4624cc44bf2b7164796734f52c9df2ea1c3af3675981e235191a92455b382",
+          "src/types.ts": "47f78a94b6d1a2b610fc26f90490c149212667a5bb1f9160a7fb2739f2d06fb2",
+          "scripts/build_universe.py": "fd792a7f0e95ac124e083554c9d3baa95fdf566e63a64569762a9e2a5fdc80b0",
+          "package-lock.json": "6bba35e768f23f96941e782d5fadde0e1c6c0ea2be65e8e3336d420ad0e8af65",
+          "public/data/manifest.json": "f2d8ada2472104a0a775003423f964ff4a54b0b5283c9e56577e44c2eab945a0",
+          "public/data/universe.json": "851c7808bdfef3ce356b52a5d6b2d9b63215e36861a022410306b034a679127f"
+        },
+        "path": "test-results/mobile-reader.png",
+        "sha256": "a82ec1040928a56f64a08a9d6feb578317710da7ba7a9bcb355f062dd8e0e200"
+      },
+      {
+        "id": "chapter",
+        "kind": "render",
+        "inspection": "inspected",
+        "source_hashes": {
+          "index.html": "711cbc902c7a3f8b434ad6be6bfd4078872715d61dce21096a3208ccb941826a",
+          "src/main.ts": "a898c7a3133f87866a7e9cf4f65b905b46c2d3a7202325b10a2010d13eabd8b6",
+          "src/style.css": "73bcdeb2997f417528896cee94e96f16f0084c97d3b4fb33a76d4414d158b8c2",
+          "src/ui-art.ts": "541177d261a93e5af4fc8196ad2c22877f2c93173e3906c787be500e5102edcd",
+          "src/ui-graph.ts": "51c6ea1bd51afca011207d5ffb60f2292481423b914ef8e18abb0088aaa0507a",
+          "src/orbit-view.css": "ac7695c91821be82368641e80d38a2f1376890d6d0ccb25bf6544fec6d7a0d8c",
+          "src/ui-store.ts": "dc1f21099e08c4f48402d2c31c19e8bfc579634a62ad9de1a292efda6e881a2c",
+          "src/query.ts": "daa33dcc0be3161626c68c83e78dbf79116f6ac1eebf75c2863d1b059b8f13a4",
+          "src/query-cache.ts": "68624f9afcb2f98f809b74de7aed1e899ed2ccb4c89d4a952f53b3578ee82278",
+          "src/lens-validation.ts": "529955a10fd9ea5d739c08bbb810cefae749905ac8a24c5777036db6a3015eb8",
+          "src/universe-types.ts": "b2c51c6b21190eb7bd60a43d010200db3fc830d01d2170257c838399e1c992db",
+          "src/universe-filter.ts": "320bdf1c87e8e6d8da3b3afbcde4d90ca79e9b01da4a797d38b18c9b2005435e",
+          "src/worker.ts": "aad4624cc44bf2b7164796734f52c9df2ea1c3af3675981e235191a92455b382",
+          "src/types.ts": "47f78a94b6d1a2b610fc26f90490c149212667a5bb1f9160a7fb2739f2d06fb2",
+          "scripts/build_universe.py": "fd792a7f0e95ac124e083554c9d3baa95fdf566e63a64569762a9e2a5fdc80b0",
+          "package-lock.json": "6bba35e768f23f96941e782d5fadde0e1c6c0ea2be65e8e3336d420ad0e8af65",
+          "public/data/manifest.json": "f2d8ada2472104a0a775003423f964ff4a54b0b5283c9e56577e44c2eab945a0",
+          "public/data/universe.json": "851c7808bdfef3ce356b52a5d6b2d9b63215e36861a022410306b034a679127f"
+        },
+        "path": "test-results/chapter.png",
+        "sha256": "8c2dfc156c89f77e0d03831c41d77151d066be00792b377077f2e33bb63ee3c5"
+      },
+      {
+        "id": "browser",
+        "kind": "test",
+        "inspection": "inspected",
+        "source_hashes": {
+          "index.html": "711cbc902c7a3f8b434ad6be6bfd4078872715d61dce21096a3208ccb941826a",
+          "src/main.ts": "a898c7a3133f87866a7e9cf4f65b905b46c2d3a7202325b10a2010d13eabd8b6",
+          "src/style.css": "73bcdeb2997f417528896cee94e96f16f0084c97d3b4fb33a76d4414d158b8c2",
+          "src/ui-art.ts": "541177d261a93e5af4fc8196ad2c22877f2c93173e3906c787be500e5102edcd",
+          "src/ui-graph.ts": "51c6ea1bd51afca011207d5ffb60f2292481423b914ef8e18abb0088aaa0507a",
+          "src/orbit-view.css": "ac7695c91821be82368641e80d38a2f1376890d6d0ccb25bf6544fec6d7a0d8c",
+          "src/ui-store.ts": "dc1f21099e08c4f48402d2c31c19e8bfc579634a62ad9de1a292efda6e881a2c",
+          "src/query.ts": "daa33dcc0be3161626c68c83e78dbf79116f6ac1eebf75c2863d1b059b8f13a4",
+          "src/query-cache.ts": "68624f9afcb2f98f809b74de7aed1e899ed2ccb4c89d4a952f53b3578ee82278",
+          "src/lens-validation.ts": "529955a10fd9ea5d739c08bbb810cefae749905ac8a24c5777036db6a3015eb8",
+          "src/universe-types.ts": "b2c51c6b21190eb7bd60a43d010200db3fc830d01d2170257c838399e1c992db",
+          "src/universe-filter.ts": "320bdf1c87e8e6d8da3b3afbcde4d90ca79e9b01da4a797d38b18c9b2005435e",
+          "src/worker.ts": "aad4624cc44bf2b7164796734f52c9df2ea1c3af3675981e235191a92455b382",
+          "src/types.ts": "47f78a94b6d1a2b610fc26f90490c149212667a5bb1f9160a7fb2739f2d06fb2",
+          "scripts/build_universe.py": "fd792a7f0e95ac124e083554c9d3baa95fdf566e63a64569762a9e2a5fdc80b0",
+          "package-lock.json": "6bba35e768f23f96941e782d5fadde0e1c6c0ea2be65e8e3336d420ad0e8af65",
+          "public/data/manifest.json": "f2d8ada2472104a0a775003423f964ff4a54b0b5283c9e56577e44c2eab945a0",
+          "public/data/universe.json": "851c7808bdfef3ce356b52a5d6b2d9b63215e36861a022410306b034a679127f"
+        },
+        "path": "test-results/browser.json",
+        "sha256": "acecea71329c3ad4dcf03d89008252a777918d733e3edb78f2df0b3682e5a2e5"
+      },
+      {
+        "id": "motion",
+        "kind": "playback",
+        "inspection": "inspected",
+        "source_hashes": {
+          "index.html": "711cbc902c7a3f8b434ad6be6bfd4078872715d61dce21096a3208ccb941826a",
+          "src/main.ts": "a898c7a3133f87866a7e9cf4f65b905b46c2d3a7202325b10a2010d13eabd8b6",
+          "src/style.css": "73bcdeb2997f417528896cee94e96f16f0084c97d3b4fb33a76d4414d158b8c2",
+          "src/ui-art.ts": "541177d261a93e5af4fc8196ad2c22877f2c93173e3906c787be500e5102edcd",
+          "src/ui-graph.ts": "51c6ea1bd51afca011207d5ffb60f2292481423b914ef8e18abb0088aaa0507a",
+          "src/orbit-view.css": "ac7695c91821be82368641e80d38a2f1376890d6d0ccb25bf6544fec6d7a0d8c",
+          "src/ui-store.ts": "dc1f21099e08c4f48402d2c31c19e8bfc579634a62ad9de1a292efda6e881a2c",
+          "src/query.ts": "daa33dcc0be3161626c68c83e78dbf79116f6ac1eebf75c2863d1b059b8f13a4",
+          "src/query-cache.ts": "68624f9afcb2f98f809b74de7aed1e899ed2ccb4c89d4a952f53b3578ee82278",
+          "src/lens-validation.ts": "529955a10fd9ea5d739c08bbb810cefae749905ac8a24c5777036db6a3015eb8",
+          "src/universe-types.ts": "b2c51c6b21190eb7bd60a43d010200db3fc830d01d2170257c838399e1c992db",
+          "src/universe-filter.ts": "320bdf1c87e8e6d8da3b3afbcde4d90ca79e9b01da4a797d38b18c9b2005435e",
+          "src/worker.ts": "aad4624cc44bf2b7164796734f52c9df2ea1c3af3675981e235191a92455b382",
+          "src/types.ts": "47f78a94b6d1a2b610fc26f90490c149212667a5bb1f9160a7fb2739f2d06fb2",
+          "scripts/build_universe.py": "fd792a7f0e95ac124e083554c9d3baa95fdf566e63a64569762a9e2a5fdc80b0",
+          "package-lock.json": "6bba35e768f23f96941e782d5fadde0e1c6c0ea2be65e8e3336d420ad0e8af65",
+          "public/data/manifest.json": "f2d8ada2472104a0a775003423f964ff4a54b0b5283c9e56577e44c2eab945a0",
+          "public/data/universe.json": "851c7808bdfef3ce356b52a5d6b2d9b63215e36861a022410306b034a679127f"
+        },
+        "path": "test-results/motion.json",
+        "sha256": "96393d21579350badcb9ed0f425773562bc70bdad4522e960f4935173533f495"
+      },
+      {
+        "id": "inspect",
+        "kind": "test",
+        "inspection": "inspected",
+        "source_hashes": {
+          "index.html": "711cbc902c7a3f8b434ad6be6bfd4078872715d61dce21096a3208ccb941826a",
+          "src/main.ts": "a898c7a3133f87866a7e9cf4f65b905b46c2d3a7202325b10a2010d13eabd8b6",
+          "src/style.css": "73bcdeb2997f417528896cee94e96f16f0084c97d3b4fb33a76d4414d158b8c2",
+          "src/ui-art.ts": "541177d261a93e5af4fc8196ad2c22877f2c93173e3906c787be500e5102edcd",
+          "src/ui-graph.ts": "51c6ea1bd51afca011207d5ffb60f2292481423b914ef8e18abb0088aaa0507a",
+          "src/orbit-view.css": "ac7695c91821be82368641e80d38a2f1376890d6d0ccb25bf6544fec6d7a0d8c",
+          "src/ui-store.ts": "dc1f21099e08c4f48402d2c31c19e8bfc579634a62ad9de1a292efda6e881a2c",
+          "src/query.ts": "daa33dcc0be3161626c68c83e78dbf79116f6ac1eebf75c2863d1b059b8f13a4",
+          "src/query-cache.ts": "68624f9afcb2f98f809b74de7aed1e899ed2ccb4c89d4a952f53b3578ee82278",
+          "src/lens-validation.ts": "529955a10fd9ea5d739c08bbb810cefae749905ac8a24c5777036db6a3015eb8",
+          "src/universe-types.ts": "b2c51c6b21190eb7bd60a43d010200db3fc830d01d2170257c838399e1c992db",
+          "src/universe-filter.ts": "320bdf1c87e8e6d8da3b3afbcde4d90ca79e9b01da4a797d38b18c9b2005435e",
+          "src/worker.ts": "aad4624cc44bf2b7164796734f52c9df2ea1c3af3675981e235191a92455b382",
+          "src/types.ts": "47f78a94b6d1a2b610fc26f90490c149212667a5bb1f9160a7fb2739f2d06fb2",
+          "scripts/build_universe.py": "fd792a7f0e95ac124e083554c9d3baa95fdf566e63a64569762a9e2a5fdc80b0",
+          "package-lock.json": "6bba35e768f23f96941e782d5fadde0e1c6c0ea2be65e8e3336d420ad0e8af65",
+          "public/data/manifest.json": "f2d8ada2472104a0a775003423f964ff4a54b0b5283c9e56577e44c2eab945a0",
+          "public/data/universe.json": "851c7808bdfef3ce356b52a5d6b2d9b63215e36861a022410306b034a679127f"
+        },
+        "path": ".visual-proof/inspect-release.json",
+        "sha256": "ce69854424cc837672858a375b0a322160c379a5805bc08cf2899e838819e837"
+      },
+      {
+        "id": "brief",
+        "kind": "test",
+        "inspection": "inspected",
+        "source_hashes": {
+          "index.html": "711cbc902c7a3f8b434ad6be6bfd4078872715d61dce21096a3208ccb941826a",
+          "src/main.ts": "a898c7a3133f87866a7e9cf4f65b905b46c2d3a7202325b10a2010d13eabd8b6",
+          "src/style.css": "73bcdeb2997f417528896cee94e96f16f0084c97d3b4fb33a76d4414d158b8c2",
+          "src/ui-art.ts": "541177d261a93e5af4fc8196ad2c22877f2c93173e3906c787be500e5102edcd",
+          "src/ui-graph.ts": "51c6ea1bd51afca011207d5ffb60f2292481423b914ef8e18abb0088aaa0507a",
+          "src/orbit-view.css": "ac7695c91821be82368641e80d38a2f1376890d6d0ccb25bf6544fec6d7a0d8c",
+          "src/ui-store.ts": "dc1f21099e08c4f48402d2c31c19e8bfc579634a62ad9de1a292efda6e881a2c",
+          "src/query.ts": "daa33dcc0be3161626c68c83e78dbf79116f6ac1eebf75c2863d1b059b8f13a4",
+          "src/query-cache.ts": "68624f9afcb2f98f809b74de7aed1e899ed2ccb4c89d4a952f53b3578ee82278",
+          "src/lens-validation.ts": "529955a10fd9ea5d739c08bbb810cefae749905ac8a24c5777036db6a3015eb8",
+          "src/universe-types.ts": "b2c51c6b21190eb7bd60a43d010200db3fc830d01d2170257c838399e1c992db",
+          "src/universe-filter.ts": "320bdf1c87e8e6d8da3b3afbcde4d90ca79e9b01da4a797d38b18c9b2005435e",
+          "src/worker.ts": "aad4624cc44bf2b7164796734f52c9df2ea1c3af3675981e235191a92455b382",
+          "src/types.ts": "47f78a94b6d1a2b610fc26f90490c149212667a5bb1f9160a7fb2739f2d06fb2",
+          "scripts/build_universe.py": "fd792a7f0e95ac124e083554c9d3baa95fdf566e63a64569762a9e2a5fdc80b0",
+          "package-lock.json": "6bba35e768f23f96941e782d5fadde0e1c6c0ea2be65e8e3336d420ad0e8af65",
+          "public/data/manifest.json": "f2d8ada2472104a0a775003423f964ff4a54b0b5283c9e56577e44c2eab945a0",
+          "public/data/universe.json": "851c7808bdfef3ce356b52a5d6b2d9b63215e36861a022410306b034a679127f"
+        },
+        "path": ".visual-proof/brief-validation.json",
+        "sha256": "e0c2924b0cf38903b5cc04c6b7491eb4acbcdfb846f4563bd1fe20d4953aff75"
+      },
+      {
+        "id": "preserve",
+        "kind": "review",
+        "inspection": "inspected",
+        "source_hashes": {
+          "index.html": "711cbc902c7a3f8b434ad6be6bfd4078872715d61dce21096a3208ccb941826a",
+          "src/main.ts": "a898c7a3133f87866a7e9cf4f65b905b46c2d3a7202325b10a2010d13eabd8b6",
+          "src/style.css": "73bcdeb2997f417528896cee94e96f16f0084c97d3b4fb33a76d4414d158b8c2",
+          "src/ui-art.ts": "541177d261a93e5af4fc8196ad2c22877f2c93173e3906c787be500e5102edcd",
+          "src/ui-graph.ts": "51c6ea1bd51afca011207d5ffb60f2292481423b914ef8e18abb0088aaa0507a",
+          "src/orbit-view.css": "ac7695c91821be82368641e80d38a2f1376890d6d0ccb25bf6544fec6d7a0d8c",
+          "src/ui-store.ts": "dc1f21099e08c4f48402d2c31c19e8bfc579634a62ad9de1a292efda6e881a2c",
+          "src/query.ts": "daa33dcc0be3161626c68c83e78dbf79116f6ac1eebf75c2863d1b059b8f13a4",
+          "src/query-cache.ts": "68624f9afcb2f98f809b74de7aed1e899ed2ccb4c89d4a952f53b3578ee82278",
+          "src/lens-validation.ts": "529955a10fd9ea5d739c08bbb810cefae749905ac8a24c5777036db6a3015eb8",
+          "src/universe-types.ts": "b2c51c6b21190eb7bd60a43d010200db3fc830d01d2170257c838399e1c992db",
+          "src/universe-filter.ts": "320bdf1c87e8e6d8da3b3afbcde4d90ca79e9b01da4a797d38b18c9b2005435e",
+          "src/worker.ts": "aad4624cc44bf2b7164796734f52c9df2ea1c3af3675981e235191a92455b382",
+          "src/types.ts": "47f78a94b6d1a2b610fc26f90490c149212667a5bb1f9160a7fb2739f2d06fb2",
+          "scripts/build_universe.py": "fd792a7f0e95ac124e083554c9d3baa95fdf566e63a64569762a9e2a5fdc80b0",
+          "package-lock.json": "6bba35e768f23f96941e782d5fadde0e1c6c0ea2be65e8e3336d420ad0e8af65",
+          "public/data/manifest.json": "f2d8ada2472104a0a775003423f964ff4a54b0b5283c9e56577e44c2eab945a0",
+          "public/data/universe.json": "851c7808bdfef3ce356b52a5d6b2d9b63215e36861a022410306b034a679127f"
+        },
+        "path": "preservation-review.json",
+        "sha256": "b970ca997ed246eb85de9c4c775c7110352e8a6a5647b8ef7cbf827e425e123d"
+      },
+      {
+        "id": "copy",
+        "kind": "review",
+        "inspection": "inspected",
+        "source_hashes": {
+          "index.html": "711cbc902c7a3f8b434ad6be6bfd4078872715d61dce21096a3208ccb941826a",
+          "src/main.ts": "a898c7a3133f87866a7e9cf4f65b905b46c2d3a7202325b10a2010d13eabd8b6",
+          "src/style.css": "73bcdeb2997f417528896cee94e96f16f0084c97d3b4fb33a76d4414d158b8c2",
+          "src/ui-art.ts": "541177d261a93e5af4fc8196ad2c22877f2c93173e3906c787be500e5102edcd",
+          "src/ui-graph.ts": "51c6ea1bd51afca011207d5ffb60f2292481423b914ef8e18abb0088aaa0507a",
+          "src/orbit-view.css": "ac7695c91821be82368641e80d38a2f1376890d6d0ccb25bf6544fec6d7a0d8c",
+          "src/ui-store.ts": "dc1f21099e08c4f48402d2c31c19e8bfc579634a62ad9de1a292efda6e881a2c",
+          "src/query.ts": "daa33dcc0be3161626c68c83e78dbf79116f6ac1eebf75c2863d1b059b8f13a4",
+          "src/query-cache.ts": "68624f9afcb2f98f809b74de7aed1e899ed2ccb4c89d4a952f53b3578ee82278",
+          "src/lens-validation.ts": "529955a10fd9ea5d739c08bbb810cefae749905ac8a24c5777036db6a3015eb8",
+          "src/universe-types.ts": "b2c51c6b21190eb7bd60a43d010200db3fc830d01d2170257c838399e1c992db",
+          "src/universe-filter.ts": "320bdf1c87e8e6d8da3b3afbcde4d90ca79e9b01da4a797d38b18c9b2005435e",
+          "src/worker.ts": "aad4624cc44bf2b7164796734f52c9df2ea1c3af3675981e235191a92455b382",
+          "src/types.ts": "47f78a94b6d1a2b610fc26f90490c149212667a5bb1f9160a7fb2739f2d06fb2",
+          "scripts/build_universe.py": "fd792a7f0e95ac124e083554c9d3baa95fdf566e63a64569762a9e2a5fdc80b0",
+          "package-lock.json": "6bba35e768f23f96941e782d5fadde0e1c6c0ea2be65e8e3336d420ad0e8af65",
+          "public/data/manifest.json": "f2d8ada2472104a0a775003423f964ff4a54b0b5283c9e56577e44c2eab945a0",
+          "public/data/universe.json": "851c7808bdfef3ce356b52a5d6b2d9b63215e36861a022410306b034a679127f"
+        },
+        "path": "README.md",
+        "sha256": "0a83399136d1217ba7cdfc16a97c9ce0d7caeba719f8b230a531f686b73a73f3"
+      }
+    ],
+    "artifact_sources": [
+      {
+        "path": "index.html",
+        "sha256": "711cbc902c7a3f8b434ad6be6bfd4078872715d61dce21096a3208ccb941826a"
+      },
+      {
+        "path": "src/main.ts",
+        "sha256": "a898c7a3133f87866a7e9cf4f65b905b46c2d3a7202325b10a2010d13eabd8b6"
+      },
+      {
+        "path": "src/style.css",
+        "sha256": "73bcdeb2997f417528896cee94e96f16f0084c97d3b4fb33a76d4414d158b8c2"
+      },
+      {
+        "path": "src/ui-art.ts",
+        "sha256": "541177d261a93e5af4fc8196ad2c22877f2c93173e3906c787be500e5102edcd"
+      },
+      {
+        "path": "src/ui-graph.ts",
+        "sha256": "51c6ea1bd51afca011207d5ffb60f2292481423b914ef8e18abb0088aaa0507a"
+      },
+      {
+        "path": "src/orbit-view.css",
+        "sha256": "ac7695c91821be82368641e80d38a2f1376890d6d0ccb25bf6544fec6d7a0d8c"
+      },
+      {
+        "path": "src/ui-store.ts",
+        "sha256": "dc1f21099e08c4f48402d2c31c19e8bfc579634a62ad9de1a292efda6e881a2c"
+      },
+      {
+        "path": "src/query.ts",
+        "sha256": "daa33dcc0be3161626c68c83e78dbf79116f6ac1eebf75c2863d1b059b8f13a4"
+      },
+      {
+        "path": "src/query-cache.ts",
+        "sha256": "68624f9afcb2f98f809b74de7aed1e899ed2ccb4c89d4a952f53b3578ee82278"
+      },
+      {
+        "path": "src/lens-validation.ts",
+        "sha256": "529955a10fd9ea5d739c08bbb810cefae749905ac8a24c5777036db6a3015eb8"
+      },
+      {
+        "path": "src/universe-types.ts",
+        "sha256": "b2c51c6b21190eb7bd60a43d010200db3fc830d01d2170257c838399e1c992db"
+      },
+      {
+        "path": "src/universe-filter.ts",
+        "sha256": "320bdf1c87e8e6d8da3b3afbcde4d90ca79e9b01da4a797d38b18c9b2005435e"
+      },
+      {
+        "path": "src/worker.ts",
+        "sha256": "aad4624cc44bf2b7164796734f52c9df2ea1c3af3675981e235191a92455b382"
+      },
+      {
+        "path": "src/types.ts",
+        "sha256": "47f78a94b6d1a2b610fc26f90490c149212667a5bb1f9160a7fb2739f2d06fb2"
+      },
+      {
+        "path": "scripts/build_universe.py",
+        "sha256": "fd792a7f0e95ac124e083554c9d3baa95fdf566e63a64569762a9e2a5fdc80b0"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "6bba35e768f23f96941e782d5fadde0e1c6c0ea2be65e8e3336d420ad0e8af65"
+      },
+      {
+        "path": "public/data/manifest.json",
+        "sha256": "f2d8ada2472104a0a775003423f964ff4a54b0b5283c9e56577e44c2eab945a0"
+      },
+      {
+        "path": "public/data/universe.json",
+        "sha256": "851c7808bdfef3ce356b52a5d6b2d9b63215e36861a022410306b034a679127f"
+      }
+    ],
+    "checks": {
+      "brief": {
+        "status": "passed",
+        "evidence": [
+          "brief"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "rendered": {
+        "status": "passed",
+        "evidence": [
+          "desktop",
+          "mobile",
+          "reader"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "visual": {
+        "status": "passed",
+        "evidence": [
+          "desktop",
+          "mobile",
+          "reader"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "copy": {
+        "status": "passed",
+        "evidence": [
+          "desktop",
+          "mobile",
+          "reader"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "subtraction": {
+        "status": "passed",
+        "evidence": [
+          "desktop",
+          "mobile",
+          "reader"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "ai-tells": {
+        "status": "passed",
+        "evidence": [
+          "desktop",
+          "mobile",
+          "reader"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "outcomes": {
+        "status": "passed",
+        "evidence": [
+          "browser"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "delight": {
+        "status": "passed",
+        "evidence": [
+          "desktop",
+          "mobile",
+          "reader"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "continuity": {
+        "status": "passed",
+        "evidence": [
+          "motion"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "accessibility": {
+        "status": "passed",
+        "evidence": [
+          "inspect"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "rights": {
+        "status": "passed",
+        "evidence": [
+          "preserve"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "medium": {
+        "status": "passed",
+        "evidence": [
+          "desktop",
+          "mobile",
+          "reader"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "functional": {
+        "status": "passed",
+        "evidence": [
+          "browser"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      },
+      "performance": {
+        "status": "passed",
+        "evidence": [
+          "browser"
+        ],
+        "rationale": "Observed task evidence; no general usability or artistic certification."
+      }
+    },
+    "feedback": [
+      {
+        "source": "user",
+        "interpretation": "Prior narrow tests did not demonstrate intended product completeness; replace primary experience, preserve data."
+      }
+    ],
+    "quality": {
+      "score": null,
+      "dimensions": {},
+      "severe_gaps": [],
+      "protected": [
+        {
+          "name": "BibleMap identity",
+          "status": "preserved",
+          "evidence": [
+            "preserve"
+          ]
+        },
+        {
+          "name": "Source truth",
+          "status": "preserved",
+          "evidence": [
+            "preserve"
+          ]
+        },
+        {
+          "name": "Search and lens paths",
+          "status": "preserved",
+          "evidence": [
+            "preserve"
+          ]
+        }
+      ],
+      "cycles": [
+        {
+          "change": "Full3Dstructure and reader",
+          "evidence": "desktop"
+        },
+        {
+          "change": "Reduced edge accumulation and refit mobile",
+          "evidence": "mobile"
+        },
+        {
+          "change": "Text contrast and fullgraph comparison correction",
+          "evidence": "browser"
+        }
+      ],
+      "requested_model": null,
+      "actual_model": null,
+      "requested_effort": null,
+      "actual_effort": null,
+      "isolation": "non-isolated"
+    },
+    "budget": {
+      "max_cycles": 6,
+      "target_score": 9.0
+    },
+    "invalidated": [],
+    "revision_skill": "xenia-make-it-pop",
+    "preservation": {
+      "plan": {
+        "path": "preservation-plan.json",
+        "sha256": "1e2318114dfe7901ca31d7637cdb937688085827beaaa325580624ae7c7767a3"
+      },
+      "baseline": {
+        "path": ".visual-proof/before/observation.json",
+        "sha256": "ca259c18867f0affab9c9bf978bc482b954f1c0fcdf1192eb6945a4272d63ed8"
+      },
+      "candidate": {
+        "path": ".visual-proof/after-complete/observation.json",
+        "sha256": "3c8388d24b97c2509260f87512b8270dc83acdec18e7fd2247359d7efcf462c2"
+      },
+      "review": {
+        "path": "preservation-review.json",
+        "sha256": "b970ca997ed246eb85de9c4c775c7110352e8a6a5647b8ef7cbf827e425e123d"
+      }
+    }
+  }
+}

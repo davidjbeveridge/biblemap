@@ -29,17 +29,27 @@ export interface Lens {
 export interface MapNode {id:string; label:string; kind:'passage'|'lemma'|'book'; testament?:Testament; source?:string; center?:boolean; count?:number}
 export interface MapEdge {id:string; source:string; target:string; kind:'cross_reference'|'lexical'; label:string; evidence:string; votes?:number}
 export interface GraphResult {nodes:MapNode[]; edges:MapEdge[]; total:number; hidden:number; explanation:string}
+export interface DirectConnection {node:MapNode; edge:MapEdge; reference?:CrossReference}
+export interface ConnectionPage {
+  id:string; items:DirectConnection[];
+  /** Number of direct relationships after scope/relationship filters, irrespective of the visual graph limit. */
+  total:number;
+  /** Number of distinct adjacent node IDs among those relationships. */
+  neighbors:number; offset:number; limit:number;
+}
 export interface Occurrence {passage:Passage; index:number}
 export interface WordResult {lemma:string; entries:LexicalEntry[]; occurrences:Occurrence[]; total:number; offset:number; graph:GraphResult}
 export type Query =
   | {type:'manifest'}
   | {type:'resolve';query:string}
   | {type:'passage';id:string}
+  | {type:'chapter';id:string}
+  | {type:'connections';id:string;filters:Filters;offset?:number;limit?:number}
   | {type:'graph';seed:string;filters:Filters;expanded?:string[]}
   | {type:'word';lemma:string;strong?:string;filters:Filters;offset?:number;sense?:string;source?:string}
   | {type:'search';query:string}
   | {type:'overview';filters:Filters};
-export type Result = Manifest | Passage | Passage[] | GraphResult | WordResult | {id:string;label:string;kind:'passage'|'lemma'}[];
+export type Result = Manifest | Passage | Passage[] | Chapter | ConnectionPage | GraphResult | WordResult | {id:string;label:string;kind:'passage'|'lemma'}[];
 
 // Build contract: data/manifest.json; data/chapters/{book.replace(':','-')}/{chapter}.json;
 // data/references/{bucket(passageId)}.json = Record<string,CrossReference[]>;

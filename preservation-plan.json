@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "contexts": [
+    {
+      "id": "desktop",
+      "route": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "reduced_motion": "reduce",
+      "color_scheme": "dark"
+    }
+  ],
+  "coverage": {
+    "identity_assets": {
+      "status": "reviewed",
+      "notes": "Existing name, data semantics and useful paths retained; full visual redesign explicitly authorized."
+    },
+    "palette": {
+      "status": "not-applicable",
+      "notes": "No approved fixed brand palette; entire application redesign authorized. Paper and brass references may evolve."
+    },
+    "critical_content": {
+      "status": "reviewed",
+      "notes": "Existing name, data semantics and useful paths retained; full visual redesign explicitly authorized."
+    },
+    "functional_paths": {
+      "status": "reviewed",
+      "notes": "Existing name, data semantics and useful paths retained; full visual redesign explicitly authorized."
+    },
+    "interactions": {
+      "status": "reviewed",
+      "notes": "Existing name, data semantics and useful paths retained; full visual redesign explicitly authorized."
+    },
+    "motion": {
+      "status": "not-applicable",
+      "notes": "Prior canvas is static apart from navigation; its 2D mechanism is explicitly replaced with requested user-controlled 3D."
+    },
+    "domain_realism": {
+      "status": "reviewed",
+      "notes": "Existing name, data semantics and useful paths retained; full visual redesign explicitly authorized."
+    }
+  },
+  "authority_files": [],
+  "items": [
+    {
+      "id": "name",
+      "category": "identity_assets",
+      "label": "BibleMap name",
+      "rationale": "Preserve prior useful capability while redesigning the interface.",
+      "contexts": [
+        "desktop"
+      ],
+      "probe": {
+        "kind": "review",
+        "selector": ".brand"
+      }
+    },
+    {
+      "id": "sources",
+      "category": "critical_content",
+      "label": "Data provenance accessible",
+      "rationale": "Preserve prior useful capability while redesigning the interface.",
+      "contexts": [
+        "desktop"
+      ],
+      "probe": {
+        "kind": "text",
+        "selector": "#dialog-body",
+        "actions": [
+          {
+            "type": "click",
+            "selector": "nav [data-act=\"sources\"]"
+          }
+        ],
+        "contains": "Sources"
+      }
+    },
+    {
+      "id": "search",
+      "category": "functional_paths",
+      "label": "Passage and lemma search",
+      "rationale": "Preserve prior useful capability while redesigning the interface.",
+      "contexts": [
+        "desktop"
+      ],
+      "probe": {
+        "kind": "review",
+        "selector": "#search-form"
+      }
+    },
+    {
+      "id": "lens",
+      "category": "interactions",
+      "label": "Editable local study lens",
+      "rationale": "Preserve prior useful capability while redesigning the interface.",
+      "contexts": [
+        "desktop"
+      ],
+      "probe": {
+        "kind": "behavior",
+        "selector": "#panel-body",
+        "actions": [
+          {
+            "type": "click",
+            "selector": "[data-act=\"lens-tab\"]"
+          }
+        ],
+        "expect": {
+          "kind": "text",
+          "value": "Study lens"
+        }
+      }
+    },
+    {
+      "id": "source-truth",
+      "category": "domain_realism",
+      "label": "Edition text and attributed word evidence preserved",
+      "rationale": "Preserve prior useful capability while redesigning the interface.",
+      "contexts": [
+        "desktop"
+      ],
+      "probe": {
+        "kind": "review",
+        "selector": "#panel-body"
+      }
+    }
+  ]
+}
