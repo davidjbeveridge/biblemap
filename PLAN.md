@@ -329,3 +329,15 @@ Final production artifact: 2,019 files, 177,900,645 logical bytes; largest asset
 The work is retained in the existing checkout on local main. Production preview remains http://127.0.0.1:4173/ and development remains on port 5173. No remote push or deployment. Root lease is released after source preservation.
 
 A second offline data build reproduced the complete output tree byte-for-byte: SHA-256 `e6b2f69605d7df029254e311037d75e59450815bbf7e252c952d168cde2f547b`. Dataset: `biblemap-v1-6c77d95e6f-05f79509e6-caf48942-6c769d41`.
+
+
+## 13. Cloudflare demo — deployed 2026-12-10
+
+The user's explicit hosting request authorizes this publication and supersedes the earlier local-only release boundary. Deployed the tested `ca7253c` application artifact to the personal Cloudflare account as `biblemap-demo`, using existing Wrangler OAuth authentication. New tracked `wrangler.jsonc` contains only static-asset hosting configuration; no database, application API, custom domain or paid-plan change was added. The `npm run deploy` command rebuilds, runs the static artifact gate and deploys with pinned Wrangler 4.171.0.
+
+Public URL: https://biblemap-demo.davidjbeveridge.workers.dev/
+Cloudflare version: `f7c4bc2c-5bd0-496d-b11e-83626476ed8c`.
+
+Wrangler dry-run passed; Cloudflare reported upload and deployment success. Public HTTPS returns 200 with the intended CSP, nosniff, referrer and revalidation headers. A missing data asset returns 404. Public asset checks compare the entry point, all JavaScript/CSS bundles, full graph metadata and all three binary buffers, representative Greek/English chapters, a literary shard and source/license notices with the tested local build. Public checks use HTTP; the 19 Chrome interaction groups passed on this same artifact locally before deployment. Verification evidence is retained in ignored `test-results/cloudflare-deployment.json`.
+
+The existing checkout and cached CLI were reused. Guarded cleanup found no eligible candidates; disk headroom remains below the advisory target, so no new tool installation, source clone or extra artifact copy was made. No protected data was deleted. Root lease released after source preservation.

@@ -1,5 +1,7 @@
 # BibleMap
 
+Live demo: https://biblemap-demo.davidjbeveridge.workers.dev/
+
 A 3D workspace for exploring the complete available Greek scripture graph, reading its source text, following words through their contexts, and recording interpretive questions.
 
 The application uses an Open LXX transcription of Swete's Greek Old Testament and Macula's SBL Greek New Testament. The Berean Standard Bible supplies continuous English NT reading. It keeps source text, contextual glosses, lexical definitions, UBS quotation parallels and unclassified OpenBible cross-references distinct. See [PLAN.md](PLAN.md) for decisions, implementation scope and current verification, and [ATTRIBUTION.md](ATTRIBUTION.md) for dataset sources and notices.
@@ -41,3 +43,10 @@ The `dist/` output can be served by a static host. No public deployment is perfo
 The complete graph occupies four static files totaling 11.50 MB, loaded once. Three.js uses shared typed buffers rather than a separate object per node. Actual graphics performance depends on the device; this release was tested in installed Google Chrome, not on physical phones.
 
 Original application code is MIT licensed. The generated database arrangement and adapted UBS links are CC BY-SA 4.0. Individual dataset components retain their own terms; the code license does not relicense third-party data.
+
+
+## Cloudflare demo
+
+The demo runs on Cloudflare Workers Static Assets in the personal account configured in `wrangler.jsonc`. No database, application API or custom domain is required. Missing assets return HTTP 404; the shipped `_headers` applies the CSP and data revalidation policy.
+
+To redeploy after preparing the locked dataset, run `npm run deploy`. It builds the application, checks the static artifact, then uses pinned Wrangler 4.171.0 with the existing Cloudflare login. To validate configuration without publishing, run `npx wrangler@4.171.0 deploy --dry-run` after the build. Source data notices are part of the deployed artifact.
