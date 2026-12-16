@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build --base=/biblemap/",
     "preview": "vite preview --host 127.0.0.1",
     "data": "python3 scripts/build_data.py && python3 scripts/build_universe.py",
+    "export:neo4j": "python3 scripts/export_neo4j.py",
     "test": "python3 -m unittest discover -s tests -v && node --test tests/*.test.mjs",
     "test:ui": "node tests/browser.mjs",
     "deploy": "npm run build && python3 scripts/check_build.py && npx --yes wrangler@4.171.0 deploy"

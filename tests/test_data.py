@@ -42,7 +42,7 @@ class Data(unittest.TestCase):
         for name, spec in json.loads(LOCK.read_text())['files'].items():
             verify(RAW/name, spec)
         self.assertEqual(set(MACULA_FIELDS),{'ref','text','after','lemma','morph','gloss','english','strong'})
-        self.assertEqual(set(s['id'] for s in self.manifest['sources']),{'openlxx','macula','step','openbible','bsb','ubs-parallels','sil-versification'})
+        self.assertEqual(set(s['id'] for s in self.manifest['sources']),{'openlxx','macula','step','openbible','bsb','ubs-parallels','sil-versification','morphgnt-lexicon','abbott-smith'})
         self.assertEqual(bucket('sbl:REV.1.7'),57)
         self.assertEqual(bucket('λογοσ'),127)
 

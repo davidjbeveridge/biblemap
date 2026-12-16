@@ -16,6 +16,8 @@ from pathlib import Path
 from fetch_data import LOCK, RAW, ROOT, sha, verify
 from english_translation import BereanNT
 from literary_sources import build_literary_references
+from syntax_builder import build_syntax
+from word_family_builder import build_word_families
 
 OUT = ROOT / 'public/data'
 MACULA_FIELDS = ('ref', 'text', 'after', 'lemma', 'morph', 'gloss', 'english', 'strong')
@@ -311,20 +313,28 @@ def main():
     counts, skipped = corpus.crosses()
     literary, literary_coverage = build_literary_references(RAW, corpus.resolve)
     shards('literary-references', literary)
+    print('Building NT syntax and word-family shards',flush=True)
+    syntax_coverage = build_syntax(RAW, OUT, NT)
+    word_family_coverage = build_word_families(RAW, OUT, corpus.lemmas, corpus.displays, bucket)
     english_coverage = corpus.bsb.report(pid for ids in corpus.resolve.values() for pid in ids)
     unmatched = {k:v for k,v in sorted(corpus.strong_counts.items()) if k not in entries}
-    report = dict(englishTranslation=english_coverage,literaryReferences=literary_coverage,books=corpus.coverage,missingBooks=corpus.missing,crossReferences=counts,
+    report = dict(englishTranslation=english_coverage,literaryReferences=literary_coverage,syntax=syntax_coverage,
+                  wordFamilies=word_family_coverage,books=corpus.coverage,missingBooks=corpus.missing,crossReferences=counts,
                   unresolvedReferenceCounts=skipped,lexicon=dict(entries=sum(map(len,entries.values())),
                   keys=len(entries),ambiguousKeys=sum(len(v)>1 for v in entries.values()),unmatchedTokenCounts=unmatched,
                   revisedAnalysisLemmas=corpus.revised_lemmas))
     write('coverage.json',report)
     stats = dict(passages=sum(b['passages'] for b in corpus.books),tokens=sum(b['tokens'] for b in corpus.books),
-                 lemmas=len(corpus.lemmas),crossReferences=counts['mappedRows'],literaryReferences=literary_coverage['mappedRows'])
+                 lemmas=len(corpus.lemmas),crossReferences=counts['mappedRows'],literaryReferences=literary_coverage['mappedRows'],
+                 sentences=syntax_coverage['sentences'],syntaxEdges=syntax_coverage['edges'],
+                 wordFamilies=word_family_coverage['entries'])
     notes = [
         'The Greek Old Testament uses Open LXX’s transcription of Swete. Daniel is Old Greek with additions. Ezra and Nehemiah share one source book.',
         'The 476,092 tokens in the core OT books have a source lemma and morphology. Wisdom’s annotations are partial. Open LXX’s draft English can align one phrase to several words.',
         'Open LXX’s English reference map is the authority for OT joins, including shifted Psalm numbers. Some coordinates, including Psalm titles, have no English counterpart. Verse correspondences are source claims and have not been independently verified.',
         'The NT Greek is the SBL Greek New Testament through MACULA. Continuous English is the independent Berean Standard Bible (public domain); token glosses remain Berean and Cherith. No NT sense classification is included.',
+        f"NT sentence syntax trees cover {syntax_coverage['sentences']:,} sentences ({syntax_coverage['crossVerseSentences']:,} spanning multiple verses) and {syntax_coverage['edges']:,} syntactic, frame, and coreference links from MACULA SBLGNT (CC BY 4.0). Open LXX provides token morphology without sentence syntax trees.",
+        f"Word-family and derivational records cover {word_family_coverage['corpusLemmasCovered']:,} of {word_family_coverage['corpusLemmasTotal']:,} corpus lemmas using MorphGNT (CC BY-SA 3.0) and Abbott-Smith (public domain). Shared roots and affixes show word-formation kinship, not identical contextual meaning.",
         f"The BSB English reader preserves {english_coverage['nonemptyVerses']:,} nonempty verses across 27 books and 260 chapters. {english_coverage['greekWithEnglish']:,} of {english_coverage['greekPassages']:,} Greek passages have English companions. Seven boundary adjustments retain original BSB references. The BSB leaves Romans 16:24 blank; Romans 16:25–27 are present in the English chapter but absent from the pinned MACULA Greek inventory.",
         f"{literary_coverage['mappedRows']:,} attributed UBS quotation parallels are included from one-to-one cross-testament groups. {literary_coverage['multiMemberGroupsExcluded']} multi-member groups are excluded because membership does not establish each possible pair. No allusion or echo classifications are supplied. OpenBible links remain unclassified. UBS BHS/Greek coordinates are converted using pinned SIL versification tables; full source ranges are retained, with navigation at the start only.",
         'Lexical search groups occurrences by accent-insensitive spelling across sources. A spelling match does not establish a shared lexical identity or sense. Open LXX sense names belong to their exact source lemma.',
@@ -334,11 +344,11 @@ def main():
     for key in ('lxx:wis','lxx:pssol'):
         row = corpus.coverage[key]
         notes.append(f"{next(b['name'] for b in corpus.books if b['id']==key)} has {row['passages']:,} passages, {row['tokens']:,} tokens, {row['lemma']:,} lemma annotations and {row['morphology']:,} morphology annotations.")
-    for name in ('macula.md','openlxx-CC0.txt','sblgnt.txt','bsb.md','UBS-CC-BY-SA-4.0.md','UBS-adaptation.md','SIL-MIT.txt'):
+    for name in ('macula.md','openlxx-CC0.txt','sblgnt.txt','bsb.md','UBS-CC-BY-SA-4.0.md','UBS-adaptation.md','SIL-MIT.txt','morphgnt-CC-BY-SA-3.0.md','abbott-smith-PD.md'):
         shutil.copyfile(ROOT / 'data/licenses' / name,OUT / 'notices' / name)
     shutil.copyfile(ROOT/'ATTRIBUTION.md',OUT/'notices/ATTRIBUTION.md')
     shutil.copyfile(LOCK,OUT/'notices/source-lock.json')
-    dataset = 'biblemap-v1-' + sha(LOCK)[:10] + '-' + sha(Path(__file__))[:10] + '-' + sha(ROOT/'scripts/english_translation.py')[:8] + '-' + sha(ROOT/'scripts/literary_sources.py')[:8]
+    dataset = 'biblemap-v1-' + sha(LOCK)[:10] + '-' + sha(Path(__file__))[:10] + '-' + sha(ROOT/'scripts/english_translation.py')[:8] + '-' + sha(ROOT/'scripts/literary_sources.py')[:8] + '-' + sha(ROOT/'scripts/syntax_builder.py')[:8] + '-' + sha(ROOT/'scripts/word_family_builder.py')[:8]
     write('manifest.json',dict(version=1,dataset=dataset,books=corpus.books,sources=lock['sources'],
                                stats=stats,missingBooks=corpus.missing,coverage=notes))
     files = list(OUT.rglob('*.*'))

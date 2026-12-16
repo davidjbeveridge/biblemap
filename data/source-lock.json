@@ -16,7 +16,23 @@
       "url": "https://github.com/Clear-Bible/macula-greek/",
       "license": "CC BY 4.0 and public domain",
       "revision": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
-      "note": "SBLGNT edited by Michael W. Holmes. MACULA annotations © Biblica, Inc. Berean interlinear gloss is public domain. Alternative English gloss © Andi Wu, Cherith Analytics (CC BY 4.0). No MARBLE data included."
+      "note": "SBLGNT edited by Michael W. Holmes. MACULA annotations © Biblica, Inc. Includes SBLGNT/lowfat syntax trees and Clear adjunct-types. Berean interlinear gloss is public domain. Alternative English gloss © Andi Wu, Cherith Analytics (CC BY 4.0). No MARBLE data included."
+    },
+    {
+      "id": "morphgnt-lexicon",
+      "name": "MorphGNT · Morphological Lexicon of the Greek New Testament",
+      "url": "https://github.com/morphgnt/morphological-lexicon",
+      "license": "CC BY-SA 3.0",
+      "revision": "0dca2af89f413cbb24f617ddbdc347e9d798ddf3",
+      "note": "Maintained by James Tauber and contributors. Supplies derivational breakdowns, citation forms, principal/inflectional classes, and lexical glosses."
+    },
+    {
+      "id": "abbott-smith",
+      "name": "Abbott-Smith · Manual Greek Lexicon of the New Testament (TEI XML)",
+      "url": "https://github.com/translatable-exegetical-tools/Abbott-Smith",
+      "license": "Public domain",
+      "revision": "8c00cb244761aa23659421a8cbbbf7a3b27b7d59",
+      "note": "G. Abbott-Smith (1922) TEI XML digitization. Supplies etymological derivations, compound splits, and synonym cross-references."
     },
     {
       "id": "step",
@@ -116,6 +132,192 @@
       "sha256": "1caee506dc4cc2947e45861c7d2ba5b5eeca9063ee263a37f2ca08f240e457ca",
       "bytes": 11817,
       "url": "https://raw.githubusercontent.com/sillsdev/machine.py/5c4477001551027fc59ac46326e562ef2f8c0d82/machine/scripture/org.vrs.txt"
+    },
+    "macula-lowfat/01-matthew.xml": {
+      "source": "macula",
+      "sha256": "83082bb2a094f06a4f9fd03e1f5a4b2af3977622a5c705ab65ab15ba74986de5",
+      "bytes": 14779751,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/01-matthew.xml"
+    },
+    "macula-lowfat/02-mark.xml": {
+      "source": "macula",
+      "sha256": "1906a855c55c00c4048de8d919caa81a35ebb7726a82b9031830e3dd9c266db8",
+      "bytes": 9244217,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/02-mark.xml"
+    },
+    "macula-lowfat/03-luke.xml": {
+      "source": "macula",
+      "sha256": "10efdbb0415c1020cc288e25496496683c54ec884eb1cdee3f0ea47a0409e81b",
+      "bytes": 16729945,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/03-luke.xml"
+    },
+    "macula-lowfat/04-john.xml": {
+      "source": "macula",
+      "sha256": "071d44e5a0e6c4b9c7e65944d924aed47d2b53c1774ed3ea9043b2651057715c",
+      "bytes": 12354789,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/04-john.xml"
+    },
+    "macula-lowfat/05-acts.xml": {
+      "source": "macula",
+      "sha256": "8b3093174e5cdf8d6846c316e1dc76e4dfd9d3599d6044b3419d692bcd5df37d",
+      "bytes": 15662106,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/05-acts.xml"
+    },
+    "macula-lowfat/06-romans.xml": {
+      "source": "macula",
+      "sha256": "b4553cdfab04484617196657a82d596fb135ac82b252b0b55e0a3655513b7134",
+      "bytes": 5688684,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/06-romans.xml"
+    },
+    "macula-lowfat/07-1corinthians.xml": {
+      "source": "macula",
+      "sha256": "701972e038bfb04c262a59e27ac73b9948800c6b67ac17e09cf3238dd41ecba2",
+      "bytes": 5249420,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/07-1corinthians.xml"
+    },
+    "macula-lowfat/08-2corinthians.xml": {
+      "source": "macula",
+      "sha256": "b675686f0a69744be1ff4057994860ee59c923fbd662bf2435841cf93ea71522",
+      "bytes": 3623591,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/08-2corinthians.xml"
+    },
+    "macula-lowfat/09-galatians.xml": {
+      "source": "macula",
+      "sha256": "33b390ff9f22fda1d7d27b9d234bc7f7cdd111efff9e72398da763cfce3b772b",
+      "bytes": 1759669,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/09-galatians.xml"
+    },
+    "macula-lowfat/10-ephesians.xml": {
+      "source": "macula",
+      "sha256": "0ad9968729285b856f5a8b0e51a3845a7d7256ab03abe31a47b827bf3b078824",
+      "bytes": 2162023,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/10-ephesians.xml"
+    },
+    "macula-lowfat/11-philippians.xml": {
+      "source": "macula",
+      "sha256": "59d5843599152524b66b43ece2364b91b8155c92fadd832860086e71066f5daa",
+      "bytes": 1356360,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/11-philippians.xml"
+    },
+    "macula-lowfat/12-colossians.xml": {
+      "source": "macula",
+      "sha256": "10646a85185273b4df4d8e2f9019ca5748cced50fbe3348d5fffb0dd83ae0035",
+      "bytes": 1421337,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/12-colossians.xml"
+    },
+    "macula-lowfat/13-1thessalonians.xml": {
+      "source": "macula",
+      "sha256": "71baa51b9f4e90d63cef7a7dba05c31d08359ce7349f03afaa7745ffab12a467",
+      "bytes": 1227207,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/13-1thessalonians.xml"
+    },
+    "macula-lowfat/14-2thessalonians.xml": {
+      "source": "macula",
+      "sha256": "d4546f7b670aa74bdc171497ea97f44c3b59fb89b5d2d529b1c6791d77018186",
+      "bytes": 703128,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/14-2thessalonians.xml"
+    },
+    "macula-lowfat/15-1timothy.xml": {
+      "source": "macula",
+      "sha256": "968be311bf38e20dbb74ca56f78bd81fe3490066aec524ed328b0c45f057c86b",
+      "bytes": 1320418,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/15-1timothy.xml"
+    },
+    "macula-lowfat/16-2timothy.xml": {
+      "source": "macula",
+      "sha256": "ac85240a120687404dc192fed630b81ddf906a5aa9b3e27d465fce66c9d3ff2d",
+      "bytes": 1055754,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/16-2timothy.xml"
+    },
+    "macula-lowfat/17-titus.xml": {
+      "source": "macula",
+      "sha256": "7a9af3c04636e2d558b06e7685a289cdd7982f920a946f96417e252e3fc8f708",
+      "bytes": 555308,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/17-titus.xml"
+    },
+    "macula-lowfat/18-philemon.xml": {
+      "source": "macula",
+      "sha256": "3782b340f3946192829fe07c229c2201390790bef2536d0223180f28bfaa756d",
+      "bytes": 267251,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/18-philemon.xml"
+    },
+    "macula-lowfat/19-hebrews.xml": {
+      "source": "macula",
+      "sha256": "d993eed41dc40e2b920021735853499ddaa136b5a373c7be294a87cf383fe077",
+      "bytes": 4108317,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/19-hebrews.xml"
+    },
+    "macula-lowfat/20-james.xml": {
+      "source": "macula",
+      "sha256": "b65a8516c3f263ad907ba3c6061ca9b524ced71ae7c2cbc753ba58e4a2cac6ef",
+      "bytes": 1346565,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/20-james.xml"
+    },
+    "macula-lowfat/21-1peter.xml": {
+      "source": "macula",
+      "sha256": "5884b7c028e716535ac6a23b454cd23b19dbcc9519416f2f7f128f38de978cd2",
+      "bytes": 1386272,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/21-1peter.xml"
+    },
+    "macula-lowfat/22-2peter.xml": {
+      "source": "macula",
+      "sha256": "d382f7cf9151419ce68cf8250a33436b5aba09ea6109b3bbf202271a0a1a99fc",
+      "bytes": 931344,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/22-2peter.xml"
+    },
+    "macula-lowfat/23-1john.xml": {
+      "source": "macula",
+      "sha256": "cd7e151003667ceaec07b2276b2a75f8dbc6f2c57d5e5e5f09149ceffdf86b5e",
+      "bytes": 1610987,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/23-1john.xml"
+    },
+    "macula-lowfat/24-2john.xml": {
+      "source": "macula",
+      "sha256": "de822aa64dc6374ba1a0920fe85e44639b26d6a74e671c49b167334c17291a47",
+      "bytes": 187075,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/24-2john.xml"
+    },
+    "macula-lowfat/25-3john.xml": {
+      "source": "macula",
+      "sha256": "bf5737c05c54083f315d777e7b8f0056c893fff8632a82d6186258872b07f579",
+      "bytes": 159991,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/25-3john.xml"
+    },
+    "macula-lowfat/26-jude.xml": {
+      "source": "macula",
+      "sha256": "096aaad13159b9354399e640344c07f4ba52ea28e14e26db4d17c4050ee63e80",
+      "bytes": 396128,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/26-jude.xml"
+    },
+    "macula-lowfat/27-revelation.xml": {
+      "source": "macula",
+      "sha256": "21d60a5eefce0b30a0c9d9426b07faa659a2a59953cdabb11b84964068715df5",
+      "bytes": 8186163,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/lowfat/27-revelation.xml"
+    },
+    "macula-adjunct-types.json": {
+      "source": "macula",
+      "sha256": "786ee8e76fd3e0ab6d172b95789eea09e9bae84d089d6c23078ce997e3b5b89f",
+      "bytes": 14757288,
+      "url": "https://raw.githubusercontent.com/Clear-Bible/macula-greek/8423afe47b9e8f24b7772e808af45c7159a6fe7e/sources/Clear/adjunct-types/adjunct_type.json"
+    },
+    "morphgnt-derivation.yaml": {
+      "source": "morphgnt-lexicon",
+      "sha256": "c9960ee7a78a1eacf219d26f5462d7a371f92c50c34563bb37123a719eba6c58",
+      "bytes": 322038,
+      "url": "https://raw.githubusercontent.com/morphgnt/morphological-lexicon/0dca2af89f413cbb24f617ddbdc347e9d798ddf3/derivation.yaml"
+    },
+    "morphgnt-lexemes.yaml": {
+      "source": "morphgnt-lexicon",
+      "sha256": "16e8c79e1cfd57bde6d2917e7cc9e1f173bac92d11eac2cdb06ef0dcc7dab0c8",
+      "bytes": 1738012,
+      "url": "https://raw.githubusercontent.com/morphgnt/morphological-lexicon/0dca2af89f413cbb24f617ddbdc347e9d798ddf3/lexemes.yaml"
+    },
+    "abbott-smith.tei.xml": {
+      "source": "abbott-smith",
+      "sha256": "99821bee411626b4aa3e674040297b54b267eff86cb4f9b7ef69a8bdb18b6f90",
+      "bytes": 5698817,
+      "url": "https://raw.githubusercontent.com/translatable-exegetical-tools/Abbott-Smith/8c00cb244761aa23659421a8cbbbf7a3b27b7d59/abbott-smith.tei.xml"
     }
   }
 }

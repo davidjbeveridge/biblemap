@@ -1,9 +1,10 @@
 import './style.css';
-import type { Filters, GraphResult, Lens, Manifest, Passage, Query, Result, WordResult, Chapter, ConnectionPage } from './types';
+import type { Filters, GraphResult, Lens, Manifest, Passage, PassageSyntaxResult, Query, Result, WordFamilyResult, WordResult, Chapter, ConnectionPage } from './types';
 import {parseLens,MAX_LENS_BYTES,MAX_EXPANDED} from './lens-validation';
 import {atlasGraph} from './ui-graph';
 import {savedLenses,saveLens} from './ui-store';
 import {icon,rose,seal,type Icon} from './ui-art';
+import {renderGrammarCard,renderPassageSyntax,renderSyntaxNeighborhood,renderTokenSentenceSection,renderWordFamilySection} from './ui-syntax';
 
 const app=document.querySelector<HTMLElement>('#app')!;
 const $=<T extends HTMLElement=HTMLElement>(s:string)=>document.querySelector<T>(s)!;
@@ -17,7 +18,7 @@ const working:Lens={version:1,dataset:'',name:'Untitled lens',question:'',assump
 let manifest:Manifest, lens=working, graph:GraphResult|null=null, history:Lens[]=[],at=-1,prev:Lens|null=null;
 type WordCtx={lemma:string;strong?:string;source?:string;sense?:string;passage?:Passage;index?:number};
 let space:'universe'|'neighborhood'='universe', universeReady=false, listPage=0;
-let mode:'map'|'list'='map', tab:'inspect'|'lens'='inspect', selected='', inspector='', detailTitle='Passage', currentPassage:Passage|null=null, wordCtx:WordCtx|null=null;
+let mode:'map'|'list'='map', tab:'inspect'|'lens'='inspect', selected='', inspector='', detailTitle='Passage', currentPassage:Passage|null=null, currentSyntax:PassageSyntaxResult|null=null, wordCtx:WordCtx|null=null;
 let graphVer=0,detailVer=0,searchVer=0,navVer=0,dialogVersion=0;let timer:ReturnType<typeof setTimeout>|undefined,searchItems:{id:string;label:string;kind:'passage'|'lemma'}[]=[];
 let noticeTimer:ReturnType<typeof setTimeout>|undefined;
 const bookmarks=new Map<string,Lens>();
@@ -89,7 +90,7 @@ async function applyLens(next:Lens,opts:{history?:number;keep?:boolean;validate?
     selected='';currentPassage=null;wordCtx=null;++detailVer;
     if(seedNode&&lens.seed!=='overview')await pickNode(seedNode.id,false);
     else setInspect(detailHead('Corpus overview','Book connections','Greek Old and New Testaments')+section('Reading this map','<p>'+esc(result.explanation)+'</p><p>Select a book to inspect its coverage and enter its first available passage.</p>'),'Overview');
-   }else {const keepTab=tab;viz.highlight(selected);if(wordCtx)await showWord(wordCtx);else if(currentPassage){setInspect(passageMarkup(currentPassage),'Passage');void loadConnections(currentPassage.id)}else if(result.edges.some(e=>e.id===selected))pickEdge(selected,false);if(keepTab==='lens'){tab='lens';drawPanel()}}
+   }else {const keepTab=tab;viz.highlight(selected);if(wordCtx)await showWord(wordCtx);else if(currentPassage){setInspect(passageMarkup(currentPassage),'Passage');void loadConnections(currentPassage.id);void loadSyntax(currentPassage.id)}else if(result.edges.some(e=>e.id===selected))pickEdge(selected,false);if(keepTab==='lens'){tab='lens';drawPanel()}}
  }catch(e){if(ticket===graphVer&&!aborted(e)){showNotice(errText(e),true);$('#map-summary').textContent=graph?`${graph.nodes.length} nodes · ${graph.edges.length} links`:'Data unavailable';if(!graph)$('#map-note').innerHTML=btn('retry','Retry loading','forward')}}
  finally{if(ticket===graphVer)$('#cy').removeAttribute('aria-busy')}
 }
@@ -108,10 +109,20 @@ function passageMarkup(p:Passage){
  section('Greek source text',`<p class="source-greek" lang="grc">${esc(p.greek)}</p>`)+
  section(p.english&&p.englishSource==='bsb'?'Berean Standard Bible':p.english?'Draft English rendering':'English word glosses',`<p class="english">${esc(p.english||gloss||'No English aid supplied.')}</p><p class="micro">${lxx?'Open LXX · draft literal rendering.':p.english&&p.englishSource==='bsb'?'BSB · public domain. An independent English edition, not a translation of this SBLGNT text.':'Berean token glosses, in Greek word order. This is a reading aid, not a continuous English translation.'}${p.englishTranslationRefs?'<br>'+esc(p.englishTranslationRefs.join('; ')):''}${p.englishTranslationNote?'<br>'+esc(p.englishTranslationNote):''}</p>`)+
  `<details class="word-analysis"><summary>Study the words <span>${p.tokens.length} tokens</span></summary><p class="micro">Select any word for meaning, morphology and uses elsewhere.${lxx?' Analyzed forms can differ from the printed text.':''}</p><div class="word-grid">${tokens}</div></details>`+
+ `<details class="syntax-analysis"><summary>Sentence &amp; clause structure</summary><div id="syntax-view"><p class="micro">Loading sentence structure…</p></div></details>`+
  `<section class="inset"><h4>Connected passages & words</h4><div id="connections"><p class="micro">Loading all direct connections…</p></div></section>`+
  (lxx?`<details class="provenance"><summary>Edition & reference mapping</summary><p>Swete · ${esc(p.sweteRef||'unmapped')}<br>English coordinate · ${esc(p.englishRef||'unmapped')}</p></details>`:'')+promptMarkup('Which connections change how you read this passage?');
 }
-let connectionsVersion=0;
+let connectionsVersion=0,syntaxVersion=0;
+async function loadSyntax(id:string){
+ const v=++syntaxVersion;currentSyntax=null;
+ try{
+  const r=await ask<PassageSyntaxResult>({type:'syntax',id},'syntax');
+  if(v!==syntaxVersion||currentPassage?.id!==id||!$('#syntax-view'))return;
+  currentSyntax=r;
+  $('#syntax-view').innerHTML=renderPassageSyntax(r,id);
+ }catch(e){if(v===syntaxVersion&&currentPassage?.id===id&&!aborted(e)&&$('#syntax-view'))$('#syntax-view').textContent=errText(e)}
+}
 async function loadConnections(id:string,offset=0){
  const v=++connectionsVersion;
  try{
@@ -140,20 +151,27 @@ async function pickNode(id:string,open=true){const node=graph?.nodes.find(n=>n.i
  const v=++detailVer;selected=id;viz.highlight(id);if(open)openPanel();tab='inspect';currentPassage=null;wordCtx=null;
  if(node.kind==='book'){const b=manifest.books.find(b=>b.id===id);setInspect(detailHead('Book in overview',node.label,srcName(b?.source))+section('Coverage',`<p>${fnum(b?.passages||0)} available passages · ${fnum(b?.tokens||0)} tokens</p>`)+btn('open-book','Enter first available passage','arrow',`class="btn primary" data-id="${esc(id)}"`),'Book');return}
  if(node.kind==='lemma'){await showWord({lemma:node.id.slice(6)},0,false);return}
- try{setInspect(detailHead('Loading passage',node.label),'Passage');const p=await ask<Passage>({type:'passage',id},'passage');if(v!==detailVer)return;currentPassage=p;setInspect(passageMarkup(p),'Passage');void loadConnections(p.id)}
+ try{setInspect(detailHead('Loading passage',node.label),'Passage');const p=await ask<Passage>({type:'passage',id},'passage');if(v!==detailVer)return;currentPassage=p;setInspect(passageMarkup(p),'Passage');void loadConnections(p.id);void loadSyntax(p.id)}
  catch(e){if(v===detailVer&&!aborted(e))setInspect(detailHead('Passage unavailable',node.label)+`<p>${esc(errText(e))}</p>`,'Passage')}
 }
 
 async function showWord(ctx:WordCtx,offset=0,senseOnly=false){
  const version=++detailVer;wordCtx=ctx;const t=ctx.index!==undefined?ctx.passage?.tokens[ctx.index]:undefined;
  try{
- const result=await ask<WordResult>({type:'word',lemma:ctx.lemma,strong:ctx.strong,filters:lens.filters,offset,...(senseOnly?{sense:ctx.sense,source:ctx.source}:{})},'word');if(version!==detailVer)return;
+ const [result,familyResult,syntaxResult]=await Promise.all([
+   ask<WordResult>({type:'word',lemma:ctx.lemma,strong:ctx.strong,filters:lens.filters,offset,...(senseOnly?{sense:ctx.sense,source:ctx.source}:{})},'word'),
+   ask<WordFamilyResult>({type:'wordFamily',lemma:ctx.lemma},'wordFamily'),
+   ctx.passage&&ctx.index!==undefined?ask<PassageSyntaxResult>({type:'syntax',id:ctx.passage.id},'syntax'):Promise.resolve(null),
+ ]);
+ if(version!==detailVer)return;
  const lxx=ctx.source==='openlxx',lemmaID='lemma:'+ctx.lemma.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ');
  const matches=result.occurrences.map(o=>`<button class="occurrence" data-act="occurrence" data-id="${esc(o.passage.id)}" data-index="${o.index}"><b>${esc(o.passage.label)}</b><span lang="grc">${esc(o.passage.tokens.slice(Math.max(0,o.index-2),o.index).map(t=>t[0]).join(' '))} <mark>${esc(o.passage.tokens[o.index]?.[0])}</mark> ${esc(o.passage.tokens.slice(o.index+1,o.index+3).map(t=>t[0]).join(' '))}</span></button>`).join('');
  const pad=ctx.passage?`<div class="back-line">${btn('return-passage',ctx.passage.label,'back')}</div>`:'';
- const info=t?section('In this passage',`<p lang="grc" class="sample">${esc(ctx.passage?.tokens.slice(Math.max(0,ctx.index!-3),ctx.index!+4).map(x=>x[0]).join(' '))}</p><dl><dt>${lxx?'Linked English segment · Open LXX draft':'Contextual gloss · Berean'}</dt><dd>${esc(t[3]||'No contextual gloss supplied.')}</dd>${lxx?'':'<dt>Alternate rendering · Cherith</dt><dd>'+esc(t[4]||'Not supplied.')+'</dd>'}<dt>Morphology · ${esc(srcName(ctx.source))}</dt><dd>${esc(t[2]||'Not supplied.')}</dd>${t[6]?`<dt>Attributed sense · Open LXX draft</dt><dd>${esc(t[6])}</dd>`:''}</dl>${lxx?'<p class="micro">An aligned segment may cover several Greek words.</p>':''}`):'';
+ const info=t?section('In this passage',`<p lang="grc" class="sample">${esc(ctx.passage?.tokens.slice(Math.max(0,ctx.index!-3),ctx.index!+4).map(x=>x[0]).join(' '))}</p><dl><dt>${lxx?'Linked English segment · Open LXX draft':'Contextual gloss · Berean'}</dt><dd>${esc(t[3]||'No contextual gloss supplied.')}</dd>${lxx?'':'<dt>Alternate rendering · Cherith</dt><dd>'+esc(t[4]||'Not supplied.')+'</dd>'}<dt>Grammar &amp; morphology · ${esc(srcName(ctx.source))}</dt><dd>${renderGrammarCard(t[2],srcName(ctx.source))}</dd>${t[6]?`<dt>Attributed sense · Open LXX draft</dt><dd>${esc(t[6])}</dd>`:''}</dl>${lxx?'<p class="micro">An aligned segment may cover several Greek words.</p>':''}`):'';
+ const sentenceSection=ctx.passage&&ctx.index!==undefined&&syntaxResult?renderTokenSentenceSection(ctx.passage,ctx.index,syntaxResult):'';
+ const familySection=renderWordFamilySection(familyResult);
  const entries=result.entries.length?result.entries.map(e=>`<p><b>${esc(e.lemma)} · ${esc(e.id)}</b><br>${esc(e.gloss)} ${esc(e.definition)}</p>`).join(''):'<p class="muted">No matched lexical entry for this selection.</p>';
- setInspect(pad+detailHead('Word study',t?.[0]||result.lemma,'Lemma · '+result.lemma)+`<div class="detail-tools">${btn('focus','Map this lemma','map',`class="btn small" data-id="${esc(lemmaID)}"`)}${btn('expand','Expand in map','plus',`class="btn small" data-id="${esc(lemmaID)}" ${lens.seed===lemmaID||lens.expanded.includes(lemmaID)?'disabled':''}`)}</div>`+info+section('Lexical range',entries+'<p class="micro">STEPBible · brief Greek lexicon (TBESG). '+(t?'Matched by the token’s lexical identifier.':'Entries use lexical identifiers found on this occurrence page.')+'</p>')+
+ setInspect(pad+detailHead('Word study',t?.[0]||result.lemma,'Lemma · '+result.lemma)+`<div class="detail-tools">${btn('focus','Map this lemma','map',`class="btn small" data-id="${esc(lemmaID)}"`)}${btn('expand','Expand in map','plus',`class="btn small" data-id="${esc(lemmaID)}" ${lens.seed===lemmaID||lens.expanded.includes(lemmaID)?'disabled':''}`)}</div>`+info+sentenceSection+familySection+section('Lexical range',entries+'<p class="micro">STEPBible · brief Greek lexicon (TBESG). '+(t?'Matched by the token’s lexical identifier.':'Entries use lexical identifiers found on this occurrence page.')+'</p>')+
  section('Other uses',`<p class="micro">${fnum(result.total)} matching occurrences · ${esc(senseOnly?'same draft source sense':'matching lemma spelling')} · ${esc(scopeName(lens.filters.testament))}</p><details class="usage-details"><summary>Occurrence counts and scope</summary><p>${esc(result.graph.explanation)}</p></details>${ctx.sense&&lxx?btn('word-sense',senseOnly?'Show all lemma uses':'Match this source sense',undefined,`data-same="${senseOnly?'false':'true'}" class="btn small"`):''}${matches||'<p>No occurrences in this scope.</p>'}<div class="pager">${btn('page-word','Previous','back',`data-offset="${Math.max(0,offset-12)}" data-same="${senseOnly}" ${offset===0?'disabled':''}`)}${btn('page-word','Next','forward',`data-offset="${offset+12}" data-same="${senseOnly}" ${offset+result.occurrences.length>=result.total?'disabled':''}`)}</div>`), 'Word study');
  }catch(e){if(version===detailVer&&!aborted(e))setInspect(detailHead('Word study unavailable',ctx.lemma)+`<p>${esc(errText(e))}</p>`,'Word study')}
 }
@@ -231,7 +249,22 @@ async function action(a:string,el:HTMLElement){const id=el.dataset.id||'';
  case 'open-book':{const v=++navVer;const ps=await ask<Passage[]>({type:'resolve',query:id},'resolve');if(v!==navVer)return;if(!ps[0])throw new Error('No mapped passage for this book.');await center(ps[0].id);break}
  case 'expand':{if(lens.expanded.length>=MAX_EXPANDED)throw new Error('Expansion limit reached. Center a node to continue.');if(!lens.expanded.includes(id)&&lens.seed!==id){const fresh=clone(lens);fresh.expanded.push(id);await applyLens(fresh,{keep:true})}break}
  case 'token':if(currentPassage)tokenContext(currentPassage,Number(el.dataset.index));break;
- case 'return-passage':if(wordCtx?.passage){++detailVer;currentPassage=wordCtx.passage;setInspect(passageMarkup(currentPassage),'Passage');void loadConnections(currentPassage.id)}break;
+ case 'syntax-token':{
+  if(!currentPassage||!currentSyntax?.available)break;
+  const tid=el.dataset.tid||'',sid=el.dataset.sid||'';
+  const hood=document.getElementById('syn-hood-'+sid);
+  if(!hood)break;
+  const {html,neighborIds}=renderSyntaxNeighborhood(tid,currentSyntax,currentPassage.id);
+  const neighbors=new Set(neighborIds);
+  for(const b of Array.from(document.querySelectorAll<HTMLElement>(`.syn-sentence[data-sid="${CSS.escape(sid)}"] .syn-tok`))){
+    const bId=b.dataset.tid||'';
+    b.classList.toggle('is-selected',bId===tid);
+    b.classList.toggle('is-neighbor',neighbors.has(bId));
+  }
+  hood.innerHTML=html;hood.hidden=false;
+  break;
+ }
+ case 'return-passage':if(wordCtx?.passage){++detailVer;currentPassage=wordCtx.passage;setInspect(passageMarkup(currentPassage),'Passage');void loadConnections(currentPassage.id);void loadSyntax(currentPassage.id)}break;
  case 'occurrence':{const v=++detailVer;const p=await ask<Passage>({type:'passage',id},'passage');if(v!==detailVer)return;currentPassage=p;tokenContext(p,Number(el.dataset.index));break}
  case 'word-sense':case 'page-word':if(wordCtx)await showWord(wordCtx,Number(el.dataset.offset||0),el.dataset.same==='true');break;
  case 'filters':filterDialog();break;case 'reset-filters':$<HTMLSelectElement>('#testament').value='all';$<HTMLSelectElement>('#relations').value='all';$<HTMLInputElement>('#limit').value=String(defaultFilters.limit);$<HTMLInputElement>('#extra').checked=true;break;

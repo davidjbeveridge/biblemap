@@ -184,3 +184,34 @@ test('direct connections for a spelling map to distinct passages within testamen
   assert.equal(none.total,0);
   assert.equal((await e.run({...q,limit:1000})).limit,120);
 });
+
+test('syntax queries return NT clause trees, frames, and cross-verse sentences, and report OT unavailability honestly',async()=>{
+  const e=createQueryEngine({fetch:diskFetch});
+  const phm=await e.run({type:'syntax',id:'sbl:PHM.1.1'});
+  assert.equal(phm.available,true);
+  assert.equal(phm.sentences.length,1);
+  assert.deepEqual(phm.sentences[0].passageIds,['sbl:PHM.1.1','sbl:PHM.1.2']);
+  assert.ok(Object.keys(phm.tokens).length===29);
+  assert.ok(phm.edges.some(edge=>edge.kind==='coordinated_sibling'));
+
+  const jhn=await e.run({type:'syntax',id:'sbl:JHN.1.1'});
+  assert.equal(jhn.available,true);
+  assert.ok(jhn.edges.some(edge=>edge.kind==='subject' || edge.kind==='predicate'));
+
+  const ot=await e.run({type:'syntax',id:'lxx:gen.1.1'});
+  assert.equal(ot.available,false);
+  assert.match(ot.reason,/Open LXX/);
+});
+
+test('wordFamily queries return derivational structure, linked counts, and root-fallacy caution',async()=>{
+  const e=createQueryEngine({fetch:diskFetch});
+  const res=await e.run({type:'wordFamily',lemma:'παρακαλέω'});
+  assert.equal(res.available,true);
+  assert.deepEqual(res.family.roots,['καλέω']);
+  assert.ok(res.family.prefixes.includes('παρά-'));
+  assert.ok(res.linkedCounts['καλεω']?.count > 100);
+  assert.match(res.caution,/not identical contextual meaning/);
+
+  const missing=await e.run({type:'wordFamily',lemma:'λεμμαανυπαρκτο'});
+  assert.equal(missing.available,false);
+});

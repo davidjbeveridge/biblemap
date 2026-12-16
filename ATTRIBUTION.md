@@ -12,7 +12,7 @@ BibleMap includes available OT passages only from this source. Open LXX’s stab
 
 *The Greek New Testament: SBL Edition*, edited by Michael W. Holmes, © 2010 Society of Biblical Literature and Logos Bible Software, is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [publisher](https://github.com/Faithlife/SBLGNT). This build uses MACULA’s representation of the July 10, 2023 SBLGNT edition revision. Whitespace is reconstructed for passage display from token order and following punctuation.
 
-MACULA Greek Linguistic Datasets, available at [github.com/Clear-Bible/macula-greek](https://github.com/Clear-Bible/macula-greek/), © 2022–2024 Biblica, Inc., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The imported columns are reference, text, following punctuation, lemma, morphology, Strong number, Berean gloss and Cherith English gloss. The [Berean Interlinear Bible](https://interlinearbible.com/) glosses are public domain. *Cherith Glosses for the Greek New Testament*, by Andi Wu, © 2023 Cherith Analytics, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neither MARBLE fields nor a separate NT word-sense classification are distributed. Empty source glosses remain empty. The source’s full component notice is included.
+MACULA Greek Linguistic Datasets, available at [github.com/Clear-Bible/macula-greek](https://github.com/Clear-Bible/macula-greek/), © 2022–2024 Biblica, Inc., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The imported token columns are reference, XML token ID, syntactic role/class/type, grammatical inflection fields, text, following punctuation, lemma, morphology, Strong number, semantic frame, subject/pronoun coreference, Berean gloss, and Cherith English gloss. BibleMap also imports MACULA's SBLGNT Lowfat syntax trees (`SBLGNT/lowfat/*.xml`) and Clear's `adjunct_type.json` annotations. The [Berean Interlinear Bible](https://interlinearbible.com/) glosses are public domain. *Cherith Glosses for the Greek New Testament*, by Andi Wu, © 2023 Cherith Analytics, are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Neither MARBLE fields (`ln`, `domain`) nor Mandarin glosses nor a separate NT word-sense classification are distributed. Empty source glosses remain empty. The source’s full component notice is included.
 
 ## Continuous English New Testament
 
@@ -23,6 +23,12 @@ Seven source passages require explicit division adjustments: Acts 19:40 contains
 ## Greek lexicon
 
 The [Translators Brief lexicon of Extended Strongs for Greek](https://stepbible.github.io/STEPBible-Data/) is provided by Tyndale House, Cambridge and STEPBible.org under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Based principally on Abbott-Smith with additions documented by STEP. BibleMap removes HTML markup, normalizes Strong-number padding and groups STEP rows under their original eStrong number. Every row survives ambiguous joins. Definitions and examples describe lexical possibilities. A matching identifier alone cannot determine the sense of an occurrence.
+
+## Derivational morphology and word families
+
+The [Morphological Lexicon of the Greek New Testament](https://github.com/morphgnt/morphological-lexicon) (`morphgnt/morphological-lexicon`), maintained by James Tauber and contributors, supplies derivational breakdowns (`derivation.yaml`) and citation/inflectional summaries (`lexemes.yaml`) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+G. Abbott-Smith’s *A Manual Greek Lexicon of the New Testament* (1922) in [TEI XML](https://github.com/translatable-exegetical-tools/Abbott-Smith) (`abbott-smith.tei.xml`) is in the public domain and supplies etymological notes, compound splits, and synonym cross-references. Derivational kinship and etymology are surfaced strictly as word-formation context and do not determine contextual meaning.
 
 ## Cross-references
 

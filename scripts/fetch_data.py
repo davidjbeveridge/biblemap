@@ -29,10 +29,11 @@ def fetch():
     RAW.mkdir(exist_ok=True)
     for name, spec in json.loads(LOCK.read_text())['files'].items():
         dest = RAW / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
         if dest.exists():
             verify(dest, spec)
             continue
-        with tempfile.NamedTemporaryFile(dir=RAW, delete=False) as output:
+        with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as output:
             tmp = Path(output.name)
         try:
             with (gzip.open(RAW / spec['gunzip'], 'rb') if 'gunzip' in spec

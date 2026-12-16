@@ -1,7 +1,7 @@
 import { bcv_parser } from 'bible-passage-reference-parser/esm/bcv_parser.js';
 import * as en from 'bible-passage-reference-parser/esm/lang/en.js';
 import { JsonCache } from './query-cache.js';
-import type {Book, Chapter, ConnectionPage, CrossReference, DirectConnection, Filters, GraphResult, LexicalEntry, LiteraryReference, Manifest, MapEdge, MapNode, Passage, Query, Result, WordResult} from './types';
+import type {Book, Chapter, ChapterSyntax, ConnectionPage, CrossReference, DirectConnection, ExternalSyntaxTarget, Filters, GraphResult, LexicalEntry, LiteraryReference, Manifest, MapEdge, MapNode, Passage, PassageSyntaxResult, Query, Result, SyntaxGroup, SyntaxToken, WordFamily, WordFamilyLink, WordFamilyResult, WordResult} from './types';
 
 export const PAGE_SIZE = 12;
 export const normalizeGreek = (s:string) => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('ς','σ');
@@ -341,6 +341,73 @@ export function createQueryEngine(o:Options={}) {
     }
     return hits.slice(0,24);
   }
+  async function syntax(id:string,m:Manifest,s:AbortSignal):Promise<PassageSyntaxResult> {
+    const loc = await requireLocation(id,m,s);
+    if (loc.passage.source !== 'macula') {
+      return {
+        available: false,
+        passageId: id,
+        reason: 'Sentence syntax trees are currently available for SBLGNT New Testament passages. Open LXX (Swete) supplies token-level morphology without clause trees.',
+      };
+    }
+    const slug = loc.passage.book.replace(':','-');
+    const chap = await cache.read<ChapterSyntax>(`syntax/${slug}/${loc.passage.chapter}.json`,s);
+    const sentIds = new Set(dictGet(chap.passageSentences,id) ?? []);
+    const sentences = chap.sentences.filter(st => sentIds.has(st.id));
+    const groups:Record<string,SyntaxGroup> = {};
+    const tokens:Record<string,SyntaxToken> = {};
+    for (const [gid,g] of Object.entries(chap.groups)) {
+      if (!sentIds.has(g.sentenceId)) continue;
+      groups[gid] = g;
+      for (const tid of g.tokenIds) {
+        const tok = dictGet(chap.tokens,tid);
+        if (tok) tokens[tid] = tok;
+      }
+    }
+    const edges = chap.edges.filter(e => sentIds.has(e.sentenceId));
+    const externalTargets:Record<string,ExternalSyntaxTarget> = {};
+    for (const e of edges) {
+      for (const endId of [e.source,e.target]) {
+        if (!dictGet(tokens,endId)) {
+          const sameChap = dictGet(chap.tokens,endId);
+          if (sameChap) tokens[endId] = sameChap;
+          else {
+            const ext = dictGet(chap.externalTargets,endId);
+            if (ext) externalTargets[endId] = ext;
+          }
+        }
+      }
+    }
+    return {available: true, passageId: id, source: chap.source, sentences, groups, tokens, edges, externalTargets};
+  }
+  async function wordFamily(rawLemma:string,s:AbortSignal):Promise<WordFamilyResult> {
+    const lemma = unwrap(rawLemma).trim();
+    const key = normalizeGreek(lemma);
+    if (!key || key.length > 180) throw new Error('Enter a valid lemma spelling.');
+    const [family, dir] = await Promise.all([
+      lookup<WordFamily>('word-families',key,s),
+      directory(s),
+    ]);
+    const dirMap = new Map(dir.map(([k,display,count]) => [k,{lemma:display,key:k,count}]));
+    const linkedCounts:Record<string,WordFamilyLink> = {};
+    if (family) {
+      for (const list of [family.roots,family.parents,family.children,family.cognates,family.synonyms]) {
+        for (const item of list ?? []) {
+          const nk = normalizeGreek(item);
+          const hit = dirMap.get(nk);
+          if (hit) linkedCounts[nk] = hit;
+        }
+      }
+    }
+    return {
+      available: !!family,
+      lemma: family?.lemma ?? lemma,
+      key,
+      ...(family ? {family} : {}),
+      linkedCounts,
+      caution: 'Shared roots and affixes show word-formation kinship, not identical contextual meaning.',
+    };
+  }
   async function run(q:Query,s:AbortSignal=defaults):Promise<Result> {
     const m = await manifest(s);
     s.throwIfAborted();
@@ -353,6 +420,8 @@ export function createQueryEngine(o:Options={}) {
       case 'search':return search(q.query,m,s);
       case 'graph':return graph(q.seed,q.filters,q.expanded ?? [],m,s);
       case 'word':return word(q,m,s);
+      case 'syntax':return syntax(q.id,m,s);
+      case 'wordFamily':return wordFamily(q.lemma,s);
       case 'overview':return overview(q.filters,m,s);
       default:throw new Error('Unsupported query.');
     }
